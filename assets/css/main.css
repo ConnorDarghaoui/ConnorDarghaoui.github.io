@@ -45,3 +45,178 @@ article p {
 #contact-form .form-textarea:focus {
     outline: none;
 }
+
+/* ==========================================================================
+   TEMA OSCURO (DARK MODE OVERRIDES)
+   ========================================================================== */
+
+.dark body {
+    background-color: #0b0d0e;
+    color: #e2e8f0;
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+}
+
+/* Navegación y Cabecera */
+.dark nav {
+    background-color: rgba(11, 13, 14, 0.8) !important;
+    border-color: rgba(255, 255, 255, 0.05) !important;
+}
+.dark nav a {
+    color: rgba(226, 232, 240, 0.6) !important;
+}
+.dark nav a:hover {
+    color: #ffffff !important;
+}
+.dark nav a.font-bold {
+    color: #ffffff !important;
+}
+.dark nav a.text-xl {
+    color: #ffffff !important;
+}
+.dark nav a[class*="text-[#4c6177]"] {
+    color: #90cdf4 !important;
+    border-color: #90cdf4 !important;
+}
+.dark #mobile-menu {
+    background-color: rgba(11, 13, 14, 0.95) !important;
+    border-color: rgba(255, 255, 255, 0.05) !important;
+}
+.dark #mobile-menu-btn {
+    color: #e2e8f0 !important;
+}
+
+/* Tipografía y Encabezados */
+.dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
+    color: #ffffff !important;
+}
+.dark p, .dark li, .dark span {
+    color: rgba(226, 232, 240, 0.8) !important;
+}
+.dark .text-on-surface-variant, .dark .text-primary, .dark .text-on-surface-variant\/70 {
+    color: rgba(226, 232, 240, 0.6) !important;
+}
+
+/* Bordes y Líneas de Separación */
+.dark .border-outline-variant\/20,
+.dark .border-outline-variant\/10,
+.dark .border-outline-variant\/30,
+.dark .bg-outline-variant\/20 {
+    border-color: rgba(255, 255, 255, 0.08) !important;
+    background-color: rgba(255, 255, 255, 0.02) !important;
+}
+.dark .border-l {
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Contenedores y Cards */
+.dark .bg-surface-container, 
+.dark .bg-surface-container-low,
+.dark .bg-surface-container-high,
+.dark .bg-surface-container-highest {
+    background-color: #16191b !important;
+    color: #e2e8f0 !important;
+}
+.dark .bg-surface {
+    background-color: #101213 !important;
+}
+
+/* Rejilla de Habilidades Técnicas (Sobre Mí) */
+.dark .bg-surface.p-10:hover {
+    background-color: #16191b !important;
+}
+
+/* Valores de métricas en proyectos */
+.dark .font-body.text-sm.font-medium.tracking-tight {
+    color: #ffffff !important;
+}
+
+/* Estado de insignias de proyectos */
+.dark .bg-surface\/90 {
+    background-color: rgba(22, 25, 27, 0.9) !important;
+}
+.dark .text-tertiary {
+    color: #a3e635 !important;
+}
+
+/* Grupo de Proyectos e imágenes */
+.dark .group\/project:hover h2 {
+    color: #90cdf4 !important;
+}
+.dark img[class*="bg-surface-container"] {
+    background-color: #16191b !important;
+    filter: brightness(0.8) contrast(1.1);
+}
+
+/* Formularios e Inputs */
+.dark input, .dark textarea {
+    background-color: #121415 !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    color: #ffffff !important;
+}
+.dark input:focus, .dark textarea:focus {
+    border-color: #90cdf4 !important;
+    box-shadow: 0 0 0 1px rgba(144, 205, 244, 0.2) !important;
+}
+.dark input::placeholder, .dark textarea::placeholder {
+    color: rgba(225, 225, 225, 0.3) !important;
+}
+
+/* Estilos de artículo (prose) */
+.dark .prose {
+    color: rgba(226, 232, 240, 0.8) !important;
+}
+.dark .prose h1, .dark .prose h2, .dark .prose h3, .dark .prose h4 {
+    color: #ffffff !important;
+}
+.dark .prose code {
+    color: #f7fafc !important;
+    background-color: #16191b !important;
+}
+
+/* Footer y enlaces inferiores */
+.dark footer {
+    background-color: #0b0d0e !important;
+    border-color: rgba(255, 255, 255, 0.05) !important;
+}
+.dark footer span, .dark footer a {
+    color: rgba(226, 232, 240, 0.5) !important;
+}
+.dark footer a:hover {
+    color: #ffffff !important;
+}
+
+/* Botones de acción principal (CTA) */
+.dark .bg-surface-container-highest[class*="hover:bg-secondary-container"] {
+    background-color: #16191b !important;
+    color: #ffffff !important;
+}
+.dark .bg-surface-container-highest[class*="hover:bg-secondary-container"]:hover {
+    background-color: #262a2d !important;
+}
+.dark .bg-secondary[class*="hover:bg-secondary-dim"] {
+    background-color: #2b6cb0 !important;
+    color: #ffffff !important;
+}
+.dark .bg-secondary[class*="hover:bg-secondary-dim"]:hover {
+    background-color: #2c5282 !important;
+}
+
+/* Filtro de proyectos */
+.dark .project-filter-btn[data-filter] {
+    color: rgba(226, 232, 240, 0.6);
+}
+.dark .project-filter-btn[data-filter]:hover {
+    color: #ffffff;
+}
+.dark .project-filter-btn[class*="text-[#4c6177]"] {
+    color: #90cdf4 !important;
+    border-color: #90cdf4 !important;
+}
+
+/* Inversión cromática inteligente de diagramas PlantUML (Kroki.io) */
+.dark img[src*="kroki.io"],
+.dark article img {
+    filter: invert(0.9) hue-rotate(180deg) brightness(1.15) contrast(1.05);
+}

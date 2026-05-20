@@ -6,6 +6,10 @@ en:
   open_collab: "Open for collaboration"
   initiate: "Initiate Discussion"
   footer_text: "© 2025 LUIS BONICHE — SYSTEMS ARCHITECT"
+  filter_all: "All Projects"
+  filter_data: "Data Engineering"
+  filter_analytics: "BI & Analytics"
+  filter_fullstack: "Fullstack & AI"
 es:
   work: "Trabajo"
   about: "Sobre mí"
@@ -14,3 +18,7 @@ es:
   open_collab: "Abierto a colaboración"
   initiate: "Iniciar Discusión"
   footer_text: "© 2025 LUIS BONICHE — ARQUITECTO DE SISTEMAS"
+  filter_all: "Todos los Proyectos"
+  filter_data: "Ingeniería de Datos"
+  filter_analytics: "BI y Analítica"
+  filter_fullstack: "Fullstack e IA"

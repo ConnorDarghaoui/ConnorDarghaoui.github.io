@@ -5,6 +5,18 @@
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
     <title>{{ page.title }} — {{ site.title }}</title>
     {% seo title=false %}
+    <!-- Evitar destello de tema claro en carga -->
+    <script>
+      (function() {
+          var storageKey = 'theme-preference';
+          var currentTheme = localStorage.getItem(storageKey);
+          if (currentTheme === 'dark' || (!currentTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+              document.documentElement.classList.add('dark');
+          } else {
+              document.documentElement.classList.remove('dark');
+          }
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
@@ -36,10 +48,23 @@
     </main>
     {% include footer.html %}
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" integrity="sha384-wziAfh6b/qT+3LrqebF9WeK4+J5sehS6FA10J1t3a866kJ/fvU5UwofWnQyzLtwu" crossorigin="anonymous"></script>
-    <script>AOS.init({ duration: 800, once: true, offset: 50, disableMutationObserver: true });</script>
+    <script>
+      (function() {
+          var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          AOS.init({ 
+              duration: 800, 
+              once: true, 
+              offset: 50, 
+              disableMutationObserver: true,
+              disable: reduceMotion || 'mobile'
+          });
+      })();
+    </script>
 
     <!-- Kroki.io Architecture Diagram Renderer -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pako/2.1.0/pako.min.js" integrity="sha384-rNlaE5fs9dGIjmxWDALQh/RBAaGRYT5ChrzHo6tRfgrZ36iRFAiquP5g41Jsv+0j" crossorigin="anonymous"></script>
     <script src="{{ site.baseurl }}/assets/js/kroki-renderer.js" defer></script>
+    <!-- Controlador de Modo Oscuro -->
+    <script src="{{ site.baseurl }}/assets/js/dark-mode.js" defer></script>
 </body>
 </html>
