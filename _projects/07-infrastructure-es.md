@@ -2,7 +2,7 @@
 layout: project
 title: "Infraestructura Cloud GitOps"
 short_title: "CLOUD & GITOPS"
-image: "/assets/img/infrastructure.png"
+image: "/assets/img/infrastructure.webp"
 version: "v3.0.0"
 status: "INMUTABLE"
 metric1_label: "Disponibilidad"

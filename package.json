@@ -5,7 +5,9 @@
   "scripts": {
     "build:css": "tailwindcss -i ./tailwind.css -o ./assets/css/built.css --minify",
     "watch:css": "tailwindcss -i ./tailwind.css -o ./assets/css/built.css --watch",
-    "validate:jsdoc": "jsdoc assets/js/*.js --pedantic --destination /tmp/jsdoc"
+    "validate:jsdoc": "jsdoc assets/js/*.js --pedantic --destination /tmp/jsdoc",
+    "dev:contact-worker": "wrangler dev --config wrangler.contact-form.toml",
+    "deploy:contact-worker": "wrangler deploy --config wrangler.contact-form.toml"
   },
   "devDependencies": {
     "@tailwindcss/container-queries": "^0.1.1",

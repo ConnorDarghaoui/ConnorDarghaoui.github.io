@@ -2,7 +2,7 @@
 layout: project
 title: "Telegram NL2SQL Bot for Hardware Retail"
 short_title: "NL2SQL, TELEGRAM BOT"
-image: "/assets/img/llm-inventory.png"
+image: "/assets/img/llm-inventory.webp"
 version: "v1.2.0"
 status: "DEPLOYED"
 metric1_label: "NL2SQL Engine"

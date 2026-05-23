@@ -2,7 +2,7 @@
 layout: project
 title: "Motor de Pronóstico de Demanda"
 short_title: "MODELADO PREDICTIVO"
-image: "/assets/img/demand.png"
+image: "/assets/img/demand.webp"
 version: "v1.8.9"
 status: "EJECUTÁNDOSE"
 metric1_label: "Volumen Datos"

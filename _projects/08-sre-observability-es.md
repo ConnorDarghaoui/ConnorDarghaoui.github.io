@@ -2,7 +2,7 @@
 layout: project
 title: "Torre de Control SRE y Observabilidad"
 short_title: "SRE & OBSERVABILIDAD"
-image: "/assets/img/sre-observability.png"
+image: "/assets/img/sre-observability.webp"
 version: "v1.0.0"
 status: "ROBUSTO"
 metric1_label: "Confiabilidad"

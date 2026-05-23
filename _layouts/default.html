@@ -19,17 +19,19 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
     <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/built.css"/>
     <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/main.css"/>
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    {% if page.math %}
     <!-- KaTeX for math rendering -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" integrity="sha384-0tDuFVWpEJgKkFbPGhOvgqYIwJpYUeT3nqRv0vdxK1vYl9qjmqgRnlRkLn1zZU1w" crossorigin="anonymous">
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js" integrity="sha384-tFu5uI6aRHJys98Cg0S1KlnjgVH3H7iwI2aVvqFvCJYlBvEJxzVlWv9B5EjVlY" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" integrity="sha384-+/r6Xy6z9CXYd0JnNyGP9J4v3Dp0fKlCzpV2WcYhNaH0Cv5qT5nKv5vZ3v5z5T5" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" integrity="sha384-GvrOXuhMATgEsSwCs4smul74iXGOixntILdUW9XmUC6+HX0sLNAK3q71HotJqlAn" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js" integrity="sha384-cpW21h6RZv/phavutF+AuVYrr+dA8xD9zs6FwLpaCct6O9ctzYFfFr4dgmgccOTx" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"></script>
     <script>
       document.addEventListener("DOMContentLoaded", function() {
+          if (typeof renderMathInElement !== 'function') {
+              return;
+          }
           renderMathInElement(document.body, {
               delimiters: [
                   {left: "$$", right: "$$", display: true},
@@ -40,30 +42,20 @@
           });
       });
     </script>
+    {% endif %}
 </head>
 <body class="bg-surface text-on-surface font-body selection:bg-secondary-container selection:text-on-secondary-container">
     {% include header.html %}
-    <main class="{% if page.url == '/' or page.url == '/es/' %}pt-32 pb-24 px-8 max-w-7xl mx-auto{% else %}pt-32 pb-24 px-8 md:px-16 lg:px-24 max-w-[1440px] mx-auto{% endif %}">
+    <main class="{% if page.url == '/' or page.url == '/es/' %}pt-28 pb-16 px-6 md:px-8 max-w-7xl mx-auto{% else %}pt-28 pb-16 px-6 md:px-12 lg:px-20 max-w-[1360px] mx-auto{% endif %}">
         {{ content }}
     </main>
     {% include footer.html %}
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" integrity="sha384-wziAfh6b/qT+3LrqebF9WeK4+J5sehS6FA10J1t3a866kJ/fvU5UwofWnQyzLtwu" crossorigin="anonymous"></script>
-    <script>
-      (function() {
-          var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          AOS.init({ 
-              duration: 800, 
-              once: true, 
-              offset: 50, 
-              disableMutationObserver: true,
-              disable: reduceMotion || 'mobile'
-          });
-      })();
-    </script>
 
+    {% if page.layout == 'project' %}
     <!-- Kroki.io Architecture Diagram Renderer -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pako/2.1.0/pako.min.js" integrity="sha384-rNlaE5fs9dGIjmxWDALQh/RBAaGRYT5ChrzHo6tRfgrZ36iRFAiquP5g41Jsv+0j" crossorigin="anonymous"></script>
     <script src="{{ site.baseurl }}/assets/js/kroki-renderer.js" defer></script>
+    {% endif %}
     <!-- Controlador de Modo Oscuro -->
     <script src="{{ site.baseurl }}/assets/js/dark-mode.js" defer></script>
 </body>

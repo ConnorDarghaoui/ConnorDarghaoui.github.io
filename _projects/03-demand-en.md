@@ -2,7 +2,7 @@
 layout: project
 title: "Demand Forecasting Engine"
 short_title: "PREDICTIVE MODELING"
-image: "/assets/img/demand.png"
+image: "/assets/img/demand.webp"
 version: "v1.8.9"
 status: "RUNNING"
 metric1_label: "Data Volume"

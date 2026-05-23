@@ -14,26 +14,29 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        blue: {
+          600: "#5f5e5e"
+        },
         "surface-bright": "#f9f9f9",
         "on-primary": "#faf7f6",
         "inverse-on-surface": "#9c9d9d",
         "surface-container-low": "#f2f4f4",
-        "on-secondary-container": "#3f5469",
+        "on-secondary-container": "#2d3435",
         "inverse-surface": "#0c0f0f",
         "on-tertiary-fixed-variant": "#376430",
         "primary": "#5f5e5e",
         "error-container": "#fe8983",
         "surface-container-high": "#e4e9ea",
         "surface-dim": "#d4dbdd",
-        "secondary": "#4c6177",
-        "on-secondary-fixed": "#2c4156",
+        "secondary": "#5f5e5e",
+        "on-secondary-fixed": "#403f3f",
         "surface-tint": "#5f5e5e",
-        "secondary-container": "#cfe5ff",
+        "secondary-container": "#e5e2e1",
         "tertiary-container": "#b9eeab",
         "tertiary": "#3c6a35",
         "primary-fixed-dim": "#d7d4d3",
         "on-tertiary-container": "#2d5a27",
-        "secondary-dim": "#40556b",
+        "secondary-dim": "#535252",
         "primary-dim": "#535252",
         "tertiary-fixed-dim": "#abdf9e",
         "on-error-container": "#752121",
@@ -41,7 +44,7 @@ module.exports = {
         "on-tertiary": "#ebffe0",
         "surface-variant": "#dde4e5",
         "on-surface-variant": "#5a6061",
-        "on-secondary-fixed-variant": "#485d73",
+        "on-secondary-fixed-variant": "#5c5b5b",
         "on-background": "#2d3435",
         "error-dim": "#4e0309",
         "on-primary-fixed": "#403f3f",
@@ -50,12 +53,12 @@ module.exports = {
         "on-surface": "#2d3435",
         "on-tertiary-fixed": "#1a4716",
         "error": "#9f403d",
-        "secondary-fixed-dim": "#c1d7f0",
+        "secondary-fixed-dim": "#d7d4d3",
         "surface-container-highest": "#dde4e5",
         "on-primary-container": "#525151",
         "outline-variant": "#adb3b4",
-        "on-secondary": "#f7f9ff",
-        "secondary-fixed": "#cfe5ff",
+        "on-secondary": "#faf7f6",
+        "secondary-fixed": "#e5e2e1",
         "on-primary-fixed-variant": "#5c5b5b",
         "tertiary-fixed": "#b9eeab",
         "background": "#f9f9f9",
@@ -76,6 +79,9 @@ module.exports = {
         "lg": "0px",
         "xl": "0px",
         "full": "9999px"
+      },
+      ringColor: {
+        DEFAULT: "rgba(95, 94, 94, 0.35)"
       }
     }
   },

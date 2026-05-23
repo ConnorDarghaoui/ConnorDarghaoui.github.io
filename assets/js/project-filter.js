@@ -15,7 +15,7 @@
     /**
      * Clases CSS para los estados de los botones del menú de filtros
      */
-    var ACTIVE_CLASSES = ['text-[#4c6177]', 'border-[#4c6177]', 'font-semibold'];
+    var ACTIVE_CLASSES = ['text-[#5f5e5e]', 'border-[#5f5e5e]', 'font-semibold'];
     var INACTIVE_CLASSES = ['text-[#2d3435]/60', 'hover:text-[#2d3435]', 'border-transparent'];
 
     /**

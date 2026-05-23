@@ -2,7 +2,7 @@
 layout: project
 title: "Operational Data Dashboards"
 short_title: "AUTOMATION & BI"
-image: "/assets/img/dashboards.png"
+image: "/assets/img/dashboards.webp"
 version: "v2.4.0"
 status: "OPTIMIZED"
 metric1_label: "Automation"

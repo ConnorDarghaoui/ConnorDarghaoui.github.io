@@ -2,7 +2,7 @@
 layout: project
 title: "Multi-tenant B2B SaaS Platform"
 short_title: "FULLSTACK SAAS"
-image: "/assets/img/saas-multitenant.png"
+image: "/assets/img/saas-multitenant.webp"
 version: "v2.0.0"
 status: "LIVE"
 metric1_label: "Tenants"

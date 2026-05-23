@@ -2,7 +2,7 @@
 layout: project
 title: "Real-time Collaboration Engine"
 short_title: "FULLSTACK SYNC"
-image: "/assets/img/collaboration.png"
+image: "/assets/img/collaboration.webp"
 version: "v1.1.0"
 status: "PLATFORM"
 metric1_label: "Sync Latency"

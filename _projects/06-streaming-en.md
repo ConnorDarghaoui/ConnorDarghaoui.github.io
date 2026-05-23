@@ -2,7 +2,7 @@
 layout: project
 title: "Real-Time Anomaly Engine"
 short_title: "STREAMING ANALYTICS"
-image: "/assets/img/streaming.png"
+image: "/assets/img/streaming.webp"
 version: "v2.1.0"
 status: "ACTIVE"
 metric1_label: "Latency"

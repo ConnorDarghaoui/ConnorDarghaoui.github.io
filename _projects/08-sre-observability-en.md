@@ -2,7 +2,7 @@
 layout: project
 title: "SRE Observability Control Tower"
 short_title: "SRE & OBSERVABILITY"
-image: "/assets/img/sre-observability.png"
+image: "/assets/img/sre-observability.webp"
 version: "v1.0.0"
 status: "HARDENED"
 metric1_label: "Reliability"

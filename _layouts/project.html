@@ -3,13 +3,23 @@ layout: default
 ---
 {% assign lang = page.lang | default: 'en' %}
 {% assign t = site.data.i18n[lang] %}
+{% if page.category == 'data' %}
+  {% assign snapshot_role = t.role_data %}
+{% elsif page.category == 'analytics' %}
+  {% assign snapshot_role = t.role_analytics %}
+{% else %}
+  {% assign snapshot_role = t.role_fullstack %}
+{% endif %}
+{% assign snapshot_focus = page.short_title | default: page.title %}
+{% assign snapshot_solution = page.metric2_val | default: page.metric1_val %}
+{% assign snapshot_impact = page.metric1_val | default: page.status %}
 
 <!-- Project Hero -->
-<header data-aos="fade-up" class="mb-24">
+<header data-aos="fade-up" class="mb-16">
 <div class="max-w-4xl">
 <span class="font-label text-[10px] tracking-widest text-on-surface-variant uppercase mb-4 block">{{ page.version }}</span>
-<h1 class="font-headline text-6xl md:text-8xl lg:text-9xl leading-tight mb-8 text-on-surface">{{ page.title }}</h1>
-<div class="flex flex-wrap gap-4 mb-8">
+<h1 class="font-headline text-5xl md:text-7xl lg:text-8xl leading-tight mb-6 text-on-surface">{{ page.title }}</h1>
+<div class="flex flex-wrap gap-3 mb-6">
 {% if page.metric1_label %}
 <div class="px-4 py-2 bg-surface-container-highest">
 <span class="font-label text-[9px] tracking-widest uppercase opacity-60">{{ page.metric1_label }}</span>
@@ -26,6 +36,30 @@ layout: default
 </div>
 </header>
 
+<section data-aos="fade-up" class="mb-16 border-y border-outline-variant/10 py-6">
+<div class="max-w-4xl">
+<div class="font-label text-[10px] tracking-widest text-on-surface-variant uppercase mb-5">{{ t.snapshot_label }}</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-px bg-outline-variant/20">
+<div class="bg-surface px-5 py-4">
+<span class="block font-label text-[9px] tracking-widest opacity-50 uppercase">{{ t.snapshot_role }}</span>
+<span class="font-body text-sm font-medium">{{ snapshot_role }}</span>
+</div>
+<div class="bg-surface px-5 py-4">
+<span class="block font-label text-[9px] tracking-widest opacity-50 uppercase">{{ t.snapshot_focus }}</span>
+<span class="font-body text-sm font-medium">{{ snapshot_focus }}</span>
+</div>
+<div class="bg-surface px-5 py-4">
+<span class="block font-label text-[9px] tracking-widest opacity-50 uppercase">{{ t.snapshot_solution }}</span>
+<span class="font-body text-sm font-medium">{{ snapshot_solution }}</span>
+</div>
+<div class="bg-surface px-5 py-4">
+<span class="block font-label text-[9px] tracking-widest opacity-50 uppercase">{{ t.snapshot_impact }}</span>
+<span class="font-body text-sm font-medium">{{ snapshot_impact }}</span>
+</div>
+</div>
+</div>
+</section>
+
 <!-- Project Content -->
 <article data-aos="fade-up" class="max-w-4xl">
 <div class="prose prose-lg">
@@ -34,7 +68,7 @@ layout: default
 </article>
 
 <!-- Back to Work + CTA -->
-<section data-aos="fade-up" class="mt-48 py-24 border-t border-outline-variant/10">
+<section data-aos="fade-up" class="mt-28 py-16 border-t border-outline-variant/10">
 <div class="max-w-4xl flex flex-col md:flex-row justify-between items-center gap-8">
 <a href="{{ site.baseurl }}{% if lang == 'es' %}/es{% endif %}/" class="text-on-surface-variant hover:text-secondary transition-colors flex items-center gap-4">
 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>

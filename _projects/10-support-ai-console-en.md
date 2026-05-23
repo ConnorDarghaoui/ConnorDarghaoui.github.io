@@ -2,7 +2,7 @@
 layout: project
 title: "AI Customer Support Console"
 short_title: "FULLSTACK AI SUPPORT"
-image: "/assets/img/ai-support.png"
+image: "/assets/img/ai-support.webp"
 version: "v1.6.0"
 status: "DEPLOYED"
 metric1_label: "First Response"

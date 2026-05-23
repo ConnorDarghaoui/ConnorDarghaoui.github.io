@@ -2,7 +2,7 @@
 layout: project
 title: "Constructor Dinámico de Herramientas Internas"
 short_title: "FULLSTACK LOW-CODE"
-image: "/assets/img/tool-builder.png"
+image: "/assets/img/tool-builder.webp"
 version: "v1.0.0"
 status: "PLATAFORMA"
 metric1_label: "Velocidad Dev"
@@ -116,7 +116,6 @@ El siguiente código implementa el núcleo de nuestro **Dynamic UI Renderer** en
 ```jsx
 import React, { useState, useEffect } from 'react';
 
-// Registro de componentes visuales estándar de la plataforma
 const COMPONENT_REGISTRY = {
   container: ({ children }) => (
     <div className="p-5 border border-gray-200 rounded-xl bg-gray-50 space-y-4 shadow-sm">
@@ -131,7 +130,7 @@ const COMPONENT_REGISTRY = {
         value={value || ''}
         placeholder={placeholder}
         onChange={(e) => onChange(e.target.value)}
-        className="px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-150 text-sm"
+        className="px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-gray-500 focus:border-gray-500 transition duration-150 text-sm"
       />
     </div>
   ),
@@ -139,7 +138,7 @@ const COMPONENT_REGISTRY = {
     const baseClass = "px-5 py-2.5 rounded-lg font-bold text-sm transition-all duration-150 focus:outline-none shadow-sm active:scale-95";
     const colors = variant === 'danger' 
       ? 'bg-red-600 hover:bg-red-700 text-white focus:ring-2 focus:ring-red-400' 
-      : 'bg-indigo-600 hover:bg-indigo-700 text-white focus:ring-2 focus:ring-indigo-400';
+      : 'bg-neutral-800 hover:bg-neutral-950 text-white focus:ring-2 focus:ring-gray-400';
     return (
       <button onClick={onClick} className={`${baseClass} ${colors}`}>
         {label}
@@ -174,14 +173,13 @@ const COMPONENT_REGISTRY = {
   )
 };
 
-// Componente Principal de Renderizado Dinámico
+/** Renderiza un esquema JSONB como UI controlada. */
 export default function DynamicSchemaRenderer({ schema, onAction }) {
   const [formData, setFormData] = useState({});
   const [tableData, setTableData] = useState([]);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    // Si el esquema especifica una carga dinámica de datos, resolverla en el montaje
     if (schema.dataSource && schema.dataSource.url) {
       setLoading(true);
       fetch(schema.dataSource.url)
@@ -219,7 +217,6 @@ export default function DynamicSchemaRenderer({ schema, onAction }) {
       );
     }
 
-    // Inyectar propiedades reactivas según el tipo de componente
     const props = { ...node.props };
     if (node.type === 'textInput') {
       props.value = formData[node.id];
@@ -230,7 +227,6 @@ export default function DynamicSchemaRenderer({ schema, onAction }) {
       props.data = node.props.staticData || tableData;
     }
 
-    // Procesar recursivamente los hijos si existen
     const children = node.children 
       ? node.children.map((child) => renderComponent(child)) 
       : null;
@@ -250,7 +246,7 @@ export default function DynamicSchemaRenderer({ schema, onAction }) {
           <p className="text-xs text-gray-400 mt-1">ID Esquema: {schema.id} • Versión {schema.version}</p>
         </div>
         {loading && (
-          <span className="px-3 py-1 bg-blue-50 text-blue-600 rounded-full text-xs font-bold animate-pulse">
+          <span className="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs font-bold animate-pulse">
             Sincronizando base de datos...
           </span>
         )}

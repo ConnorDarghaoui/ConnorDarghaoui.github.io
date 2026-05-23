@@ -2,7 +2,7 @@
 layout: project
 title: "Motor de Anomalías en Tiempo Real"
 short_title: "STREAMING ANALYTICS"
-image: "/assets/img/streaming.png"
+image: "/assets/img/streaming.webp"
 version: "v2.1.0"
 status: "ACTIVO"
 metric1_label: "Latencia"

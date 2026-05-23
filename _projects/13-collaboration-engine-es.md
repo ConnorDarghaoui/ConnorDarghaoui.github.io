@@ -2,7 +2,7 @@
 layout: project
 title: "Motor de Colaboración en Tiempo Real"
 short_title: "FULLSTACK SYNC"
-image: "/assets/img/collaboration.png"
+image: "/assets/img/collaboration.webp"
 version: "v1.1.0"
 status: "PLATAFORMA"
 metric1_label: "Latencia Sync"

@@ -2,7 +2,7 @@
 layout: project
 title: "Arquitectura de Datos Medallion"
 short_title: "INFRAESTRUCTURA DE DATOS"
-image: "/assets/img/medallion.png"
+image: "/assets/img/medallion.webp"
 version: "v3.1.0"
 status: "ACTIVO"
 metric1_label: "Stack"

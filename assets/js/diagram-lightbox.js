@@ -71,7 +71,7 @@
         var closeBtn = document.createElement('button');
         closeBtn.className = 'absolute top-4 right-4 md:top-8 md:right-8 font-label text-[10px] tracking-[0.2em] ' +
                              'text-[#2d3435] dark:text-[#e2e8f0] uppercase cursor-pointer ' +
-                             'border-b border-transparent hover:border-[#4c6177] dark:hover:border-[#90cdf4] ' +
+                             'border-b border-transparent hover:border-[#5f5e5e] dark:hover:border-[#f2f4f4] ' +
                              'pb-1 transition-all duration-300 focus:outline-none';
         // Determinar idioma para el botón
         var isSpanish = document.documentElement.lang === 'es' || window.location.pathname.indexOf('/es/') !== -1;

@@ -4,9 +4,7 @@
  * @version 1.0.0
  *
  * @description
- * Gestione la alternancia entre temas claro y oscuro, sincronizándose
- * con localStorage y detectando cambios en la preferencia del sistema operativo.
- * Cambia los iconos de Material Symbols y actualiza la clase global '.dark' en <html>.
+ * Gestiona la alternancia entre temas, localStorage y preferencia del sistema.
  */
 
 (function() {
@@ -14,10 +12,7 @@
 
     var STORAGE_KEY = 'theme-preference';
 
-    /**
-     * Obtiene el tema preferido del usuario (localStorage o preferencia del sistema)
-     * @returns {string} - 'dark' o 'light'
-     */
+    /** @returns {string} Tema preferido: 'dark' o 'light'. */
     function getPreferredTheme() {
         var savedTheme = localStorage.getItem(STORAGE_KEY);
         if (savedTheme) {
@@ -26,10 +21,7 @@
         return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
 
-    /**
-     * Aplica el tema correspondiente y actualiza los botones de la interfaz
-     * @param {string} theme - 'dark' o 'light'
-     */
+    /** @param {string} theme - 'dark' o 'light'. */
     function applyTheme(theme) {
         var html = document.documentElement;
         var toggleBtns = document.querySelectorAll('.dark-mode-toggle');
@@ -37,40 +29,78 @@
         if (theme === 'dark') {
             html.classList.add('dark');
             localStorage.setItem(STORAGE_KEY, 'dark');
-            
-            // Actualizar botones a estado "Sol" (modo claro)
+
             toggleBtns.forEach(function(btn) {
-                var icon = btn.querySelector('.material-symbols-outlined');
-                if (icon) {
-                    icon.textContent = 'light_mode';
-                }
                 btn.setAttribute('aria-label', 'Switch to light mode');
             });
         } else {
             html.classList.remove('dark');
             localStorage.setItem(STORAGE_KEY, 'light');
-            
-            // Actualizar botones a estado "Luna" (modo oscuro)
+
             toggleBtns.forEach(function(btn) {
-                var icon = btn.querySelector('.material-symbols-outlined');
-                if (icon) {
-                    icon.textContent = 'dark_mode';
-                }
                 btn.setAttribute('aria-label', 'Switch to dark mode');
             });
         }
     }
 
-    /**
-     * Inicializa el controlador del tema
-     */
+    /** Anima los iconos de tema activos. */
+    function animateIcons(toggleBtns) {
+        toggleBtns.forEach(function(btn) {
+            btn.classList.remove('is-animating');
+            void btn.offsetWidth;
+            btn.classList.add('is-animating');
+        });
+    }
+
+    /** Limpia clases temporales de la transición. */
+    function cleanupThemeTransition(toggleBtns) {
+        var html = document.documentElement;
+
+        html.classList.remove('theme-view-transition', 'theme-switching', 'theme-to-dark', 'theme-to-light');
+        toggleBtns.forEach(function(btn) {
+            btn.classList.remove('is-animating');
+        });
+    }
+
+    /** Fallback polygon para navegadores sin View Transitions. */
+    function runFallbackTransition(nextTheme, onReady, toggleBtns) {
+        var html = document.documentElement;
+
+        html.classList.add('theme-switching', 'theme-to-' + nextTheme);
+
+        window.requestAnimationFrame(function() {
+            onReady();
+            window.setTimeout(function() {
+                cleanupThemeTransition(toggleBtns);
+            }, 700);
+        });
+    }
+
+    /** Anima el cambio de tema con clip-path polygon. */
+    function animateThemeSwitch(nextTheme, onReady) {
+        var html = document.documentElement;
+        var toggleBtns = document.querySelectorAll('.dark-mode-toggle');
+        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        animateIcons(toggleBtns);
+
+        if (!document.startViewTransition || reduceMotion) {
+            runFallbackTransition(nextTheme, onReady, toggleBtns);
+            return;
+        }
+
+        html.classList.add('theme-view-transition');
+        document.startViewTransition(onReady).finished.finally(function() {
+            cleanupThemeTransition(toggleBtns);
+        });
+    }
+
+    /** Inicializa el controlador del tema. */
     function init() {
         var preferredTheme = getPreferredTheme();
-        
-        // Aplicar tema inicial (por si acaso el script en el head no terminó de aplicarse en algún botón)
+
         applyTheme(preferredTheme);
 
-        // Delegar evento click a los botones de toggle en el DOM
         document.addEventListener('click', function(e) {
             var toggleBtn = e.target.closest('.dark-mode-toggle');
             if (!toggleBtn) {
@@ -80,14 +110,14 @@
             
             var currentTheme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
             var newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-            
-            applyTheme(newTheme);
+
+            animateThemeSwitch(newTheme, function() {
+                applyTheme(newTheme);
+            });
         });
 
-        // Escuchar cambios en las preferencias del sistema
         window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
             var savedTheme = localStorage.getItem(STORAGE_KEY);
-            // Solo cambiar si el usuario no ha forzado un tema manualmente
             if (!savedTheme) {
                 applyTheme(e.matches ? 'dark' : 'light');
             }

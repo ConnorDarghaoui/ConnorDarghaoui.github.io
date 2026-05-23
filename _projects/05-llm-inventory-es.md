@@ -2,7 +2,7 @@
 layout: project
 title: "Bot Telegram NL2SQL para Cadena de Herramientas"
 short_title: "NL2SQL, TELEGRAM BOT"
-image: "/assets/img/llm-inventory.png"
+image: "/assets/img/llm-inventory.webp"
 version: "v1.2.0"
 status: "DESPLEGADO"
 metric1_label: "Motor NL2SQL"
