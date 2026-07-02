@@ -70,14 +70,14 @@ module.exports = {
         "primary-container": "#e5e2e1"
       },
       fontFamily: {
-        "headline": ["Newsreader", "serif"],
+        "headline": ["Inter", "sans-serif"],
         "body": ["Inter", "sans-serif"],
         "label": ["Inter", "sans-serif"]
       },
       borderRadius: {
-        "DEFAULT": "0px",
-        "lg": "0px",
-        "xl": "0px",
+        "DEFAULT": "0.5rem",
+        "lg": "0.75rem",
+        "xl": "1rem",
         "full": "9999px"
       },
       ringColor: {

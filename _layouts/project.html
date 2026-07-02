@@ -17,43 +17,43 @@ layout: default
 <!-- Project Hero -->
 <header data-aos="fade-up" class="mb-16">
 <div class="max-w-4xl">
-<span class="font-label text-[10px] tracking-widest text-on-surface-variant uppercase mb-4 block">{{ page.version }}</span>
-<h1 class="font-headline text-5xl md:text-7xl lg:text-8xl leading-tight mb-6 text-on-surface">{{ page.title }}</h1>
-<div class="flex flex-wrap gap-3 mb-6">
+<span class="font-label text-sm font-medium text-on-surface-variant mb-4 block">{{ page.short_title }}</span>
+<h1 class="font-headline text-4xl md:text-6xl leading-[1.05] mb-8 text-on-surface">{{ page.title }}</h1>
+<div class="flex flex-wrap gap-3">
 {% if page.metric1_label %}
-<div class="px-4 py-2 bg-surface-container-highest">
-<span class="font-label text-[9px] tracking-widest uppercase opacity-60">{{ page.metric1_label }}</span>
-<span class="block font-body text-sm">{{ page.metric1_val }}</span>
+<div class="px-4 py-2.5 bg-surface-container-low rounded">
+<span class="font-label text-xs text-on-surface-variant">{{ page.metric1_label }}</span>
+<span class="block font-body text-sm font-medium">{{ page.metric1_val }}</span>
 </div>
 {% endif %}
 {% if page.metric2_label %}
-<div class="px-4 py-2 bg-surface-container-highest">
-<span class="font-label text-[9px] tracking-widest uppercase opacity-60">{{ page.metric2_label }}</span>
-<span class="block font-body text-sm">{{ page.metric2_val }}</span>
+<div class="px-4 py-2.5 bg-surface-container-low rounded">
+<span class="font-label text-xs text-on-surface-variant">{{ page.metric2_label }}</span>
+<span class="block font-body text-sm font-medium">{{ page.metric2_val }}</span>
 </div>
 {% endif %}
 </div>
 </div>
 </header>
 
-<section data-aos="fade-up" class="mb-16 border-y border-outline-variant/10 py-6">
+<section data-aos="fade-up" class="mb-16">
 <div class="max-w-4xl">
-<div class="font-label text-[10px] tracking-widest text-on-surface-variant uppercase mb-5">{{ t.snapshot_label }}</div>
-<div class="grid grid-cols-1 md:grid-cols-4 gap-px bg-outline-variant/20">
-<div class="bg-surface px-5 py-4">
-<span class="block font-label text-[9px] tracking-widest opacity-50 uppercase">{{ t.snapshot_role }}</span>
+<h2 class="font-headline text-sm font-semibold text-on-surface-variant mb-5">{{ t.snapshot_label }}</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="bg-surface-container-low px-5 py-4 rounded">
+<span class="block font-label text-xs text-on-surface-variant mb-1">{{ t.snapshot_role }}</span>
 <span class="font-body text-sm font-medium">{{ snapshot_role }}</span>
 </div>
-<div class="bg-surface px-5 py-4">
-<span class="block font-label text-[9px] tracking-widest opacity-50 uppercase">{{ t.snapshot_focus }}</span>
+<div class="bg-surface-container-low px-5 py-4 rounded">
+<span class="block font-label text-xs text-on-surface-variant mb-1">{{ t.snapshot_focus }}</span>
 <span class="font-body text-sm font-medium">{{ snapshot_focus }}</span>
 </div>
-<div class="bg-surface px-5 py-4">
-<span class="block font-label text-[9px] tracking-widest opacity-50 uppercase">{{ t.snapshot_solution }}</span>
+<div class="bg-surface-container-low px-5 py-4 rounded">
+<span class="block font-label text-xs text-on-surface-variant mb-1">{{ t.snapshot_solution }}</span>
 <span class="font-body text-sm font-medium">{{ snapshot_solution }}</span>
 </div>
-<div class="bg-surface px-5 py-4">
-<span class="block font-label text-[9px] tracking-widest opacity-50 uppercase">{{ t.snapshot_impact }}</span>
+<div class="bg-surface-container-low px-5 py-4 rounded">
+<span class="block font-label text-xs text-on-surface-variant mb-1">{{ t.snapshot_impact }}</span>
 <span class="font-body text-sm font-medium">{{ snapshot_impact }}</span>
 </div>
 </div>
@@ -74,11 +74,11 @@ layout: default
 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
 {{ t.work }}
 </a>
-<div class="flex gap-4">
-<a href="{{ site.baseurl }}/assets/CV_Boniche_Luis_java.pdf" target="_blank" rel="noopener noreferrer" class="bg-surface-container-highest text-on-surface px-8 py-4 font-body text-xs uppercase tracking-widest hover:bg-secondary-container hover:text-on-secondary-container transition-colors">
+<div class="flex gap-3">
+<a href="{{ site.baseurl }}/assets/CV_Luis_Boniche_Data_Engineer.pdf" target="_blank" rel="noopener noreferrer" class="bg-surface-container-low text-on-surface px-6 py-3.5 font-body text-sm font-medium rounded hover:bg-surface-container transition-colors">
 Download CV
 </a>
-<a href="#contact" class="bg-secondary text-on-secondary px-8 py-4 font-body text-xs uppercase tracking-widest hover:bg-secondary-dim transition-colors">
+<a href="#contact" class="bg-secondary text-on-secondary px-6 py-3.5 font-body text-sm font-medium rounded hover:bg-secondary-dim transition-colors">
 {{ t.initiate }}
 </a>
 </div>

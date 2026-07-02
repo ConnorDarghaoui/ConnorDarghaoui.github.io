@@ -5,47 +5,31 @@ lang: en
 ---
 {% assign t = site.data.i18n[page.lang] %}
 <!-- Hero Section -->
-<header data-aos="fade-up" class="mb-20 grid grid-cols-1 md:grid-cols-12 gap-8">
-<div class="md:col-span-8">
-<h1 class="font-headline text-5xl md:text-7xl leading-tight tracking-tight mb-6">
-    Data <span class="italic font-light opacity-80 underline decoration-1 underline-offset-8">Engineer</span>
-</h1>
-<div class="font-headline italic text-2xl md:text-3xl text-secondary mb-6">{{ t.hero_specialties }}</div>
-<p class="font-body text-lg max-w-xl opacity-70 leading-relaxed text-justify-architectural mb-8">
-    Data professional combining Systems Engineering with extensive experience in analytics, data validation, and ETL pipelines. Specializing in transforming end-to-end operational data to support business decisions.
-</p>
-<div class="font-mono text-[10px] tracking-widest uppercase text-on-surface-variant border-t border-outline-variant/10 pt-5 max-w-2xl">{{ t.hero_signature }}</div>
+<header data-aos="fade-up" class="mb-24 max-w-3xl">
+<p class="font-label text-sm font-medium text-on-surface-variant mb-5">{{ t.hero_kicker }}</p>
+<h1 class="font-headline text-4xl md:text-6xl leading-[1.05] mb-6">{{ t.hero_headline }}</h1>
+<p class="font-body text-lg md:text-xl text-on-surface-variant leading-relaxed mb-8">{{ t.hero_intro }}</p>
+<div class="flex flex-wrap gap-2 mb-10">
+{% assign specialties = t.hero_specialties | split: " / " %}
+{% for s in specialties %}
+<span class="font-body text-sm px-3 py-1.5 bg-surface-container-low text-on-surface-variant rounded">{{ s }}</span>
+{% endfor %}
 </div>
-<div class="md:col-span-4 flex flex-col justify-end md:items-end border-l border-outline-variant/20 md:pl-8">
-<div class="w-full md:max-w-xs border-y border-outline-variant/10 py-5 space-y-4">
-<div class="flex justify-between gap-6">
-<span class="font-label text-[9px] tracking-widest text-on-surface-variant uppercase">01</span>
-<span class="font-headline italic text-xl text-right">Data Quality</span>
-</div>
-<div class="flex justify-between gap-6">
-<span class="font-label text-[9px] tracking-widest text-on-surface-variant uppercase">02</span>
-<span class="font-headline italic text-xl text-right">BI Automation</span>
-</div>
-<div class="flex justify-between gap-6">
-<span class="font-label text-[9px] tracking-widest text-on-surface-variant uppercase">03</span>
-<span class="font-headline italic text-xl text-right">Cloud Processing</span>
-</div>
-</div>
-</div>
+<p class="font-mono text-xs text-on-surface-variant border-t border-outline-variant/20 pt-5">{{ t.hero_signature }}</p>
 </header>
 <!-- Project Grid -->
 {% include project-grid.html lang=page.lang %}
 <!-- CTA Section -->
 <section data-aos="fade-up" class="mt-28 py-16 border-t border-outline-variant/10">
 <div class="max-w-3xl">
-<span class="font-label text-[10px] tracking-widest text-on-surface-variant uppercase mb-6 block">{{ t.open_collab }}</span>
-<h3 class="font-headline text-4xl md:text-6xl mb-6 leading-tight">
+<span class="font-label text-sm font-medium text-on-surface-variant mb-4 block">{{ t.open_collab }}</span>
+<h3 class="font-headline text-3xl md:text-5xl mb-6 leading-tight">
     {{ t.cta_title }}
 </h3>
 <p class="font-body text-lg text-on-surface-variant leading-relaxed max-w-2xl mb-8">{{ t.cta_body }}</p>
-<a href="{{ site.baseurl }}/contact/" class="bg-surface-container-highest text-on-surface px-12 py-5 font-body text-sm uppercase tracking-widest inline-flex items-center gap-4 hover:bg-secondary-container hover:text-on-secondary-container transition-colors duration-300">
+<a href="{{ site.baseurl }}/contact/" class="bg-secondary text-on-secondary px-8 py-4 font-body text-sm font-medium inline-flex items-center gap-3 rounded hover:bg-secondary-dim transition-colors duration-300">
     {{ t.initiate }}
-    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
 </a>
 </div>
 </section>

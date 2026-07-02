@@ -1,9 +1,8 @@
 ---
 layout: project
 title: "Bot Telegram NL2SQL para Cadena de Herramientas"
-short_title: "NL2SQL, TELEGRAM BOT"
+short_title: "Bot Telegram NL2SQL"
 image: "/assets/img/llm-inventory.webp"
-version: "v1.2.0"
 status: "DESPLEGADO"
 metric1_label: "Motor NL2SQL"
 metric1_val: "DeepSeek / LangChain"
@@ -14,245 +13,128 @@ lang: es
 order: 5
 category: fullstack
 ---
-El inventario de una inmensa cadena de herramientas no habla en SQL, pero el dueño revisando su teléfono un domingo por la tarde sí habla en preguntas. Este sistema tiende ese puente: un bot conversacional en Telegram donde el empresario simplemente pregunta lo que necesita saber, y un pipeline impulsado por el modelo de código abierto DeepSeek traduce silenciosamente esa intención en SQL preciso sobre su base de datos PostgreSQL. Ya sea consultando el ticket promedio o a quién se le vendió más, devuelve la verdad en lenguaje natural en segundos. Sin dashboards que navegar. Sin queries que escribir. Solo un chat, y una respuesta.
+Un bot de Telegram que le permite a un dueño de negocio no técnico preguntar sobre ventas e inventario en lenguaje natural y recibir la respuesta en segundos. Un pipeline NL2SQL sobre DeepSeek traduce la pregunta a SQL, la ejecuta contra una réplica PostgreSQL de solo lectura tras guardrails estrictos, y responde en lenguaje natural. La precisión de consultas es 96.5%, y el tiempo de respuesta bajó de una cola de reportes de 48 horas a ~3 segundos.
 <!--more-->
 
-### 1. Recordar: El Caos Inicial y Glosario Básico
+### Contexto
 
-Antes de implementar este sistema conversacional, los dueños de negocios y las partes interesadas no técnicas dependían enteramente de los desarrolladores para redactar consultas SQL personalizadas y acceder a los datos de ventas e inventario en tiempo real. Este flujo de trabajo manual provocaba demoras de hasta 48 horas en las respuestas, datos obsoletos y un cuello de botella administrativo crítico. Además, los dashboards de BI estáticos tradicionales fracasaban debido a que los usuarios no podían anticipar todas las combinaciones de consultas necesarias, lo que generaba la llamada "fatiga de dashboards" y métricas infrautilizadas.
+Los dueños y el personal no técnico estaban ciegos ante las ventas e inventario en vivo, salvo que le pidieran a un desarrollador un reporte SQL a medida — una vuelta de 48 horas que dejaba las decisiones corriendo sobre datos viejos. Los dashboards estáticos tampoco lo resolvían: nadie puede anticipar todas las preguntas, así que quedaban sin uso ("fatiga de dashboards").
 
-Para sentar una base común y conceptual, a continuación se presenta un glosario con tres conceptos clave que constituyen el núcleo de esta solución:
-* **NL2SQL (Natural Language to SQL):** La tecnología que traduce de manera automática el lenguaje natural hablado por humanos (como español o inglés) en consultas SQL válidas y ejecutables mediante el uso de Modelos de Lenguaje (LLMs).
-* **Few-Shot Prompting (vía BD Vectorial):** Una técnica de ingeniería de prompts en la que se le proporcionan al LLM ejemplos de alta calidad de entrada-salida (recuperados semánticamente desde una base de datos vectorial) para guiarlo hacia la generación de código con la sintaxis correcta.
-* **Validación AST (Abstract Syntax Tree / Árbol de Sintaxis Abstracta):** Una representación estructural de las consultas SQL utilizada en este proyecto para analizar programáticamente la sintaxis de la consulta y bloquear comandos peligrosos (como `DROP` o `UPDATE`) antes de su ejecución.
+El objetivo era permitir preguntar como se le pregunta a un colega, y recibir un número confiable de vuelta — sin escribir queries ni navegar dashboards.
 
-### 2. Comprender: La Analogía del Intérprete de Almacén
+### Enfoque
 
-Imagine un inmenso y complejo almacén de ferretería con millones de piezas, tornillos y herramientas distribuidos en secciones altamente específicas. Un propietario de negocio no técnico ingresa a este almacén buscando información comercial, pero solo habla en lenguaje natural sencillo. Los artículos, en cambio, están indexados utilizando códigos de barras hexadecimales sumamente complejos y tablas relacionales (SQL).
+La pregunta del usuario se ancla con el contexto del esquema, se traduce a SQL y se valida antes de tocar la base de datos.
 
-En lugar de obligar al propietario a aprender el intrincado sistema de catalogación técnica del almacén, colocamos a un intérprete profesional sumamente competente (DeepSeek) justo en la entrada. Cuando el dueño pregunta: "¿Cuántos taladros de alta resistencia vendimos esta mañana?", el intérprete comprende la intención de inmediato, consulta una pequeña guía del plano de la ferretería y ejemplos de búsquedas previas similares (recuperación de esquema semántico vía `pgvector`) y lo traduce a las coordenadas exactas de las estanterías (consulta SQL de solo lectura). En cuestión de segundos, trae los artículos (datos) y le presenta la respuesta precisa al propietario en un español claro y profesional.
-
-### 3. Analizar: El Flujo Técnico y la Arquitectura
-
-La traducción de consultas en lenguaje natural a código SQL ejecutable requiere un pipeline robusto y multicapa. La consulta del usuario se parsea inicialmente para luego recuperar dinámicamente el contexto estructural del esquema.
+**Anclaje:** LangChain recupera el DDL relevante y unos pocos pares pregunta/SQL semánticamente similares desde pgvector, y los inyecta en el prompt.
 
 ```plantuml
 @startuml
-!option handwritten true
 skinparam backgroundColor transparent
 skinparam defaultFontName "Inter"
 
 actor "Dueño de Cadena" as User
 node "Bot de Telegram" as Telegram
 node "Parser de Intención\n(LangChain + DeepSeek)" as Parser
-database "Vector DB (pgvector)\n(Esquema y Ejemplos)" as Vector
+database "Vector DB (pgvector)\n(Esquema y few-shot)" as Vector
 
 User -> Telegram : "¿Ticket promedio hoy?"
 Telegram -> Parser
-Parser <--> Vector : Recupera Esquema (DDL)\ny Consultas Similares
-Parser -> Parser : Inyecta Contexto
+Parser <--> Vector : Recupera esquema (DDL)\ny consultas similares
+Parser -> Parser : Inyecta contexto
 @enduml
 ```
 
-Una vez que se inyecta el contexto de la consulta, la salida generada debe superar estrictas barreras de seguridad. Un validador basado en el Árbol de Sintaxis Abstracta (AST) analiza la consulta para garantizar que solo contenga sentencias de lectura antes de enviarla a la réplica de base de datos.
+**Guardrails:** un validador AST/regex rechaza todo lo que no sea de solo lectura antes de ejecutarlo contra una réplica.
 
 ```plantuml
 @startuml
-!option handwritten true
 skinparam backgroundColor transparent
 skinparam defaultFontName "Inter"
 
 node "SQL Generado" as SQL
-node "Guardrail (Validador)\nRegex / AST" as Guardrail
+node "Validador AST" as Guardrail
 database "Réplica de Solo Lectura\n(PostgreSQL)" as DB
 
 SQL --> Guardrail
 Guardrail --> Guardrail : Rechaza UPDATE/DROP/DELETE
-Guardrail --> DB : Ejecuta Consulta Limpia
+Guardrail --> DB : Ejecuta consulta limpia
 @enduml
 ```
 
-La arquitectura general está completamente desacoplada en un Pipeline Conversacional Híbrido. Las consultas históricas son procesadas por el motor de DeepSeek NL2SQL, mientras que las solicitudes predictivas se redirigen a módulos matemáticos rígidos.
+**Enrutamiento híbrido:** las preguntas históricas van al camino NL2SQL; las predictivas ("pronóstico del próximo mes") se enrutan a módulos matemáticos deterministas en Python en lugar de confiarle la aritmética al LLM.
 
 ```plantuml
 @startuml
-!option handwritten true
 skinparam backgroundColor transparent
 skinparam componentStyle rectangle
 
 package "Pipeline Conversacional Híbrido" {
   [API de Telegram] --> [Backend FastAPI]
-  
   [Backend FastAPI] --> [Enrutador de Intención]
-  
-  [Enrutador de Intención] --> [NL2SQL DeepSeek] : Consulta Histórica\n(Ej. Ticket Promedio)
-  [Enrutador de Intención] --> [Modelos Matemáticos (Python)] : Consulta Predictiva\n(Ej. Pronóstico)
-  
+
+  [Enrutador de Intención] --> [NL2SQL DeepSeek] : Consulta histórica
+  [Enrutador de Intención] --> [Modelos Matemáticos (Python)] : Consulta predictiva
+
   [NL2SQL DeepSeek] --> [DB Solo Lectura]
   [Modelos Matemáticos (Python)] --> [DB Solo Lectura]
-  
-  [DB Solo Lectura] --> [Motor de Síntesis] : Vectores de Datos Crudos
-  [Motor de Síntesis] --> [API de Telegram] : Respuesta Formateada
+
+  [DB Solo Lectura] --> [Motor de Síntesis] : Datos crudos
+  [Motor de Síntesis] --> [API de Telegram] : Respuesta formateada
 }
 @enduml
 ```
 
-### 4. Aplicar: La Implementación y el Código Real
+### Implementación
 
-A continuación, se detalla un script de Python completo y listo para producción que utiliza LangChain, pgvector y DeepSeek (a través de una interfaz compatible con la API de OpenAI). El código muestra cómo la búsqueda vectorial semántica recupera los ejemplos *few-shot* más relevantes y los inyecta junto con el esquema DDL de la base de datos para generar un SQL de alta precisión.
+El núcleo del camino NL2SQL es el anclaje few-shot dinámico: una búsqueda por coseno en pgvector trae los ejemplos validados más cercanos, que entran en un prompt few-shot de LangChain junto al esquema, y DeepSeek (vía su API compatible con OpenAI) genera la consulta a temperatura 0:
 
 ```python
-import os
-from typing import List, Dict
-from pgvector.sqlalchemy import Vector
-from sqlalchemy import create_engine, select, text
-from sqlalchemy.orm import declarative_base, sessionmaker
-from langchain_core.prompts import FewShotPromptTemplate, PromptTemplate
-from langchain_core.output_parsers import StrOutputParser
-from langchain_community.chat_models import ChatOpenAI
+def get_similar_few_shots(question, session, limit=2):
+    # Pares validados pregunta/SQL más cercanos por distancia coseno de embeddings
+    emb = embed(question)
+    rows = session.execute(
+        select(SqlQueryExample)
+        .order_by(SqlQueryExample.embedding.cosine_distance(emb))
+        .limit(limit)
+    ).scalars().all()
+    return [{"question": r.question, "sql_query": r.sql_query} for r in rows]
 
-# Configuración de base de datos y sesión
-DB_URI = os.getenv("DATABASE_URL", "postgresql://user:pass@localhost:5432/hardware_db")
-engine = create_engine(DB_URI)
-SessionLocal = sessionmaker(bind=engine)
+def build_nl2sql_chain(question, schema_ddl, session):
+    few_shots = get_similar_few_shots(question, session)
 
-# Base declarativa para integración con pgvector
-Base = declarative_base()
-
-class SqlQueryExample(Base):
-    __tablename__ = "sql_few_shots"
-    import sqlalchemy as sa
-    id = sa.Column(sa.Integer, primary_key=True)
-    question = sa.Column(sa.Text, nullable=False)
-    sql_query = sa.Column(sa.Text, nullable=False)
-    embedding = sa.Column(Vector(1536))  # Vector de embeddings de 1536 dimensiones (ej. OpenAI)
-
-def generate_embedding(text: str) -> List[float]:
-    """
-    Simula la generación de un vector de embedding de 1536 dimensiones.
-    En producción real, esto llama a una API externa o a un modelo local.
-    """
-    import random
-    random.seed(hash(text))
-    return [random.uniform(-1, 1) for _ in range(1536)]
-
-def get_similar_few_shots(user_question: str, limit: int = 2) -> List[Dict[str, str]]:
-    """
-    Realiza una búsqueda semántica usando pgvector para hallar pares pre-validados de NL2SQL.
-    """
-    session = SessionLocal()
-    try:
-        question_embedding = generate_embedding(user_question)
-        query = select(SqlQueryExample).order_by(
-            SqlQueryExample.embedding.cosine_distance(question_embedding)
-        ).limit(limit)
-        results = session.execute(query).scalars().all()
-        return [{"question": r.question, "sql_query": r.sql_query} for r in results]
-    except Exception as e:
-        # Pares de respaldo robustos en caso de que la tabla de la BD vectorial esté vacía
-        return [
-            {
-                "question": "¿Cuál es el precio promedio del ticket hoy?",
-                "sql_query": "SELECT AVG(total_amount) FROM sales WHERE sale_date = CURRENT_DATE;"
-            },
-            {
-                "question": "¿Quién compró más herramientas este mes?",
-                "sql_query": "SELECT c.name, SUM(s.total_amount) FROM sales s JOIN customers c ON s.customer_id = c.id WHERE s.category = 'tools' GROUP BY c.name ORDER BY SUM(s.total_amount) DESC LIMIT 1;"
-            }
-        ]
-    finally:
-        session.close()
-
-def build_nl2sql_chain(user_question: str, schema_ddl: str) -> str:
-    """
-    Construye dinámicamente la plantilla few-shot, inyecta el esquema de la BD y ejecuta el pipeline del LLM.
-    """
-    # 1. Recuperar ejemplos few-shot semánticos y dinámicos
-    few_shots = get_similar_few_shots(user_question, limit=2)
-    
-    # 2. Definir la estructura de la plantilla para los ejemplos
-    example_prompt = PromptTemplate(
-        input_variables=["question", "sql_query"],
-        template="Question: {question}\nSQL Query: {sql_query}"
-    )
-    
-    # 3. Diseñar las instrucciones de prefijo y sufijo del prompt completo
-    prefix = f"""You are a professional SQL database analyst specializing in PostgreSQL.
-Given a user question, write a valid PostgreSQL query.
-Ensure to ONLY output valid SQL queries inside a single Markdown code block starting with ```sql and ending with ```.
-Do not include any explanations, greetings, or conversational text.
-
-Here is the Database Schema (DDL) you must conform to:
-{schema_ddl}
-
-Below are examples of correct natural language queries and their corresponding SQL:"""
-    
-    suffix = """Question: {user_question}
-SQL Query:"""
-
-    few_shot_prompt = FewShotPromptTemplate(
+    prompt = FewShotPromptTemplate(
         examples=few_shots,
-        example_prompt=example_prompt,
-        prefix=prefix,
-        suffix=suffix,
-        input_variables=["user_question"]
+        example_prompt=PromptTemplate(
+            input_variables=["question", "sql_query"],
+            template="Question: {question}\nSQL: {sql_query}",
+        ),
+        prefix=("You are a PostgreSQL analyst. Return ONLY a valid read-only SQL "
+                "query, no prose.\n\nSchema:\n" + schema_ddl),
+        suffix="Question: {user_question}\nSQL:",
+        input_variables=["user_question"],
     )
-    
-    # 4. Configurar DeepSeek Chat mediante la interfaz compatible con OpenAI
+
     llm = ChatOpenAI(
         openai_api_base="https://api.deepseek.com/v1",
-        openai_api_key=os.getenv("DEEPSEEK_API_KEY", "mock_key"),
         model_name="deepseek-chat",
-        temperature=0.0
+        temperature=0.0,  # SQL determinista, sin creatividad
     )
-    
-    # 5. Construir y ejecutar la cadena estándar de LangChain
-    chain = few_shot_prompt | llm | StrOutputParser()
-    generated_sql = chain.invoke({"user_question": user_question})
-    
-    return generated_sql
-
-if __name__ == "__main__":
-    schema_definition = """
-    CREATE TABLE customers (
-        id SERIAL PRIMARY KEY,
-        name VARCHAR(100),
-        email VARCHAR(100)
-    );
-    CREATE TABLE sales (
-        id SERIAL PRIMARY KEY,
-        customer_id INT REFERENCES customers(id),
-        sale_date DATE,
-        category VARCHAR(50),
-        total_amount DECIMAL(10, 2)
-    );
-    """
-    query_question = "¿Cuál fue el ticket promedio hoy y quién gastó más?"
-    print(f"Ejecutando pipeline dinámico de NL2SQL para: '{query_question}'")
-    generated_query = build_nl2sql_chain(query_question, schema_definition)
-    print("\n--- CONSULTA SQL GENERADA ---")
-    print(generated_query)
+    return (prompt | llm | StrOutputParser()).invoke({"user_question": question})
 ```
 
-### 5. Evaluar: Decisiones Críticas e Impacto Cuantificable
+### Decisiones de diseño
 
-Durante el diseño de la arquitectura de este pipeline NL2SQL, tomamos decisiones técnicas fundamentales:
-* **API de DeepSeek vs. Alternativas Propietarias Cerradas (ej. GPT-4):** Elegimos DeepSeek debido a sus parámetros altamente optimizados para la generación de código y SQL. Esto redujo los costos de API en **más de un 90%** manteniendo la calidad técnica y la precisión sintáctica de modelos cerrados costosos.
-* **Inyección Semántica Dinámica vs. Ingesta Completa de Esquemas:** Pasar la totalidad del esquema DDL de la empresa en cada prompt es ineficiente y satura la ventana de contexto. Utilizamos `pgvector` para inyectar únicamente las definiciones de tablas semánticamente relacionadas, lo que optimiza el consumo de tokens y evita la desorientación del modelo.
-* **Desacoplamiento de Cálculos Predictivos vs. Generación Generativa:** En lugar de confiar cálculos de proyecciones matemáticas al LLM (altamente propenso a alucinaciones matemáticas), diseñamos un enrutador AST que redirige las preguntas sobre el futuro hacia módulos matemáticos deterministicos en Python (como Pandas y statsmodels).
+- **DeepSeek en vez de modelos cerrados (GPT-4).** Redujo el costo de API en >90% con calidad de SQL comparable.
+- **Recuperación semántica del esquema en vez de volcar el esquema completo.** Inyectar solo el DDL y los ejemplos relevantes ahorra tokens y evita que el modelo se pierda en contexto que no necesita.
+- **Enrutamiento matemático determinista en vez de cálculo generativo.** Los LLM son poco confiables con la aritmética, así que los pronósticos van a Python (Pandas/statsmodels); el LLM solo traduce lenguaje a SQL.
 
-El impacto del sistema fue inmediato y cuantificable en la operación:
-* **Reducción de Latencia en Respuestas:** El tiempo promedio para obtener respuestas críticas pasó de una cola manual de 48 horas a **menos de 3.2 segundos** (una mejora de latencia del 99.8%).
-* **Optimización de Recursos de Ingeniería:** Se recuperaron **más de 15 horas semanales** de trabajo de los desarrolladores que antes se dedicaban a escribir reportes SQL a mano.
-* **Precisión de NL2SQL:** Logramos una **tasa de acierto del 96.5%** en consultas complejas mediante la inyección contextual robusta de DDL y ejemplos semanticamente recuperados.
+### Resultados
 
-### 6. Crear: La Fundación para la Innovación y Escalabilidad
+- **Tiempo de respuesta: cola de 48 horas → ~3.2 segundos.**
+- **15+ horas/semana de desarrollo recuperadas** de escribir reportes ad-hoc.
+- **96.5% de precisión** en consultas complejas, por el anclaje de esquema más la recuperación few-shot.
 
-Este sistema proporciona una arquitectura sólida para futuras innovaciones operativas de alto valor:
-* **Consola de Mando Activada por Voz:** Permite recibir notas de voz a través del bot de Telegram, procesándolas mediante tecnologías de voz a texto (Whisper) antes de inyectarlas en nuestro motor de emparejamiento semántico, creando una experiencia manos libres para la mesa directiva.
-* **Alertas Proactivas de Rotura de Stock:** Habilita al sistema a ejecutar chequeos automatizados en segundo plano y enviar alertas automatizadas a los gerentes de sucursal tan pronto como un producto descienda de su nivel de reabastecimiento crítico.
+### Qué habilitó
 
-Lecciones arquitectónicas clave:
-1. **Nunca confiar directamente en las salidas de un LLM:** Las consultas generadas deben ejecutarse exclusivamente contra réplicas de lectura bajo estrictas guardas AST para evitar mutaciones o inyecciones de datos no deseadas.
-2. **El contexto lo es todo:** Un modelo de lenguaje sin conocimiento especializado del negocio comete errores graves. El anclaje semántico dinámico mediante búsqueda vectorial es imprescindible.
-3. **Separar la interpretación verbal del cómputo puro:** Mantenga los LLMs como los intérpretes de la voz humana y deje los cálculos matemáticos a sistemas matemáticos compilados y predecibles.
+El mismo pipeline de anclaje se extiende naturalmente: entrada por voz vía audios de Telegram (Whisper → NL2SQL) para BI manos libres, y chequeos programados en segundo plano que alertan proactivamente a los gerentes cuando el stock baja del umbral de reabastecimiento.

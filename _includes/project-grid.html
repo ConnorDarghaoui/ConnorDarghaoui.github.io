@@ -5,50 +5,46 @@
 {% assign lang_projects = site.projects | where: "lang", include.lang | sort: "order" %}
 {% assign t = site.data.i18n[include.lang] %}
 
-<!-- Filtros de Proyectos Interactivos -->
-<div data-aos="fade-up" class="flex flex-wrap gap-x-8 gap-y-4 mb-14 pb-5 border-b border-outline-variant/10">
-    <button class="project-filter-btn text-xs font-body uppercase tracking-widest text-[#5f5e5e] font-semibold border-b border-[#5f5e5e] pb-1 transition-all duration-300" data-filter="all">
+<!-- Filtros de Proyectos -->
+<div data-aos="fade-up" class="flex flex-wrap gap-2 mb-14">
+    <button class="project-filter-btn text-sm font-body px-4 py-2 rounded-full bg-secondary text-on-secondary transition-colors duration-200" data-filter="all">
         {{ t.filter_all }}
     </button>
-    <button class="project-filter-btn text-xs font-body uppercase tracking-widest text-[#2d3435]/60 hover:text-[#2d3435] pb-1 border-b border-transparent transition-all duration-300" data-filter="data">
+    <button class="project-filter-btn text-sm font-body px-4 py-2 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface transition-colors duration-200" data-filter="data">
         {{ t.filter_data }}
     </button>
-    <button class="project-filter-btn text-xs font-body uppercase tracking-widest text-[#2d3435]/60 hover:text-[#2d3435] pb-1 border-b border-transparent transition-all duration-300" data-filter="analytics">
+    <button class="project-filter-btn text-sm font-body px-4 py-2 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface transition-colors duration-200" data-filter="analytics">
         {{ t.filter_analytics }}
     </button>
-    <button class="project-filter-btn text-xs font-body uppercase tracking-widest text-[#2d3435]/60 hover:text-[#2d3435] pb-1 border-b border-transparent transition-all duration-300" data-filter="fullstack">
+    <button class="project-filter-btn text-sm font-body px-4 py-2 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface transition-colors duration-200" data-filter="fullstack">
         {{ t.filter_fullstack }}
     </button>
 </div>
 
 <section>
-<div class="font-label text-[10px] tracking-widest text-on-surface-variant uppercase mb-6">{{ t.selected_work }}</div>
-<div class="space-y-24">
+<h2 class="font-headline text-xl font-semibold mb-8">{{ t.selected_work }}</h2>
+<div class="space-y-20">
 {% for project in lang_projects %}
 {% if forloop.index <= 6 %}
-<a href="{{ site.baseurl }}{{ project.url }}" class="block group/project project-card transition-all duration-500 ease-out" data-category="{{ project.category }}">
-<article data-aos="fade-up" class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-start">
-<div class="md:col-span-6 relative overflow-hidden {% if project.align == 'right' %}md:order-last{% endif %}">
-<img alt="{{ project.title }}" class="w-full aspect-[16/9] object-contain bg-surface-container grayscale brightness-90 group-hover/project:grayscale-0 transition-all duration-700" loading="lazy" width="800" height="450" src="{{ site.baseurl }}{{ project.image }}"/>
-<div class="absolute top-4 {% if project.align == 'right' %}right-4{% else %}left-4{% endif %} bg-surface/90 backdrop-blur-md px-3 py-1 flex items-center gap-4">
-<span class="font-label text-[10px] tracking-widest text-on-surface uppercase">{{ project.version }}</span>
-<span class="font-label text-[10px] tracking-widest text-tertiary uppercase">{{ project.status }}</span>
+<a href="{{ site.baseurl }}{{ project.url }}" class="block group/project project-card transition-opacity duration-500" data-category="{{ project.category }}">
+<article data-aos="fade-up" class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-center">
+<div class="md:col-span-6 {% if project.align == 'right' %}md:order-last{% endif %}">
+<img alt="{{ project.title }}" class="w-full aspect-[16/9] object-cover bg-surface-container rounded-lg border border-outline-variant/15 group-hover/project:border-outline-variant/40 transition-colors duration-300" loading="lazy" width="800" height="450" src="{{ site.baseurl }}{{ project.image }}"/>
 </div>
+<div class="md:col-span-6">
+<div class="font-label text-xs font-medium text-on-surface-variant mb-3">{{ project.short_title }}</div>
+<h3 class="font-headline text-2xl md:text-3xl mb-4 group-hover/project:text-secondary transition-colors">{{ project.title }}</h3>
+<p class="font-body text-base text-on-surface-variant leading-relaxed mb-6">
+    {{ project.excerpt | default: project.content | strip_html | normalize_whitespace | truncate: 220 }}
+</p>
+<div class="grid grid-cols-2 gap-6 border-t border-outline-variant/15 pt-5">
+<div>
+<span class="block font-label text-xs text-on-surface-variant mb-1">{{ project.metric1_label }}</span>
+<span class="font-body text-sm font-medium">{{ project.metric1_val }}</span>
 </div>
-<div class="md:col-span-6 pt-1 {% if project.align == 'right' %}md:text-right flex flex-col md:items-end{% endif %}">
-<div class="font-label text-[10px] tracking-widest text-on-surface-variant uppercase mb-3">{{ project.short_title }}</div>
-<h2 class="font-headline text-3xl md:text-4xl mb-4 group-hover/project:text-secondary transition-colors">{{ project.title }}</h2>
-<div class="font-body text-sm md:text-base text-on-surface-variant leading-relaxed mb-6 text-justify-architectural">
-    {{ project.excerpt | default: project.content | strip_html | normalize_whitespace | truncate: 300 }}
-</div>
-<div class="grid grid-cols-2 gap-4 border-t border-outline-variant/10 pt-5 {% if project.align == 'right' %}w-full{% endif %}">
-<div class="{% if project.align == 'right' %}text-left{% endif %}">
-<span class="block font-label text-[9px] tracking-widest opacity-50 uppercase">{{ project.metric1_label }}</span>
-<span class="font-body text-sm font-medium tracking-tight">{{ project.metric1_val }}</span>
-</div>
-<div class="{% if project.align == 'right' %}text-left{% endif %}">
-<span class="block font-label text-[9px] tracking-widest opacity-50 uppercase">{{ project.metric2_label }}</span>
-<span class="font-body text-sm font-medium tracking-tight">{{ project.metric2_val }}</span>
+<div>
+<span class="block font-label text-xs text-on-surface-variant mb-1">{{ project.metric2_label }}</span>
+<span class="font-body text-sm font-medium">{{ project.metric2_val }}</span>
 </div>
 </div>
 </div>
@@ -59,27 +55,22 @@
 </div>
 </section>
 
-<section class="mt-24 border-t border-outline-variant/10 pt-8">
-<div class="font-label text-[10px] tracking-widest text-on-surface-variant uppercase mb-6">{{ t.more_systems }}</div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-outline-variant/20">
+<section class="mt-24 border-t border-outline-variant/15 pt-12">
+<h2 class="font-headline text-xl font-semibold mb-8">{{ t.more_systems }}</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 {% for project in lang_projects %}
 {% if forloop.index > 6 %}
-<a href="{{ site.baseurl }}{{ project.url }}" class="project-card group/project bg-surface p-5 transition-colors hover:bg-surface-container-low" data-category="{{ project.category }}">
-<div class="flex items-start justify-between gap-4">
+<a href="{{ site.baseurl }}{{ project.url }}" class="project-card group/project bg-surface-container-low p-6 rounded-lg transition-all duration-500 hover:bg-surface-container" data-category="{{ project.category }}">
+<div class="font-label text-xs font-medium text-on-surface-variant mb-2">{{ project.short_title }}</div>
+<h3 class="font-headline text-xl leading-tight mb-5 group-hover/project:text-secondary transition-colors">{{ project.title }}</h3>
+<div class="grid grid-cols-2 gap-6 border-t border-outline-variant/15 pt-4">
 <div>
-<div class="font-label text-[9px] tracking-widest text-on-surface-variant uppercase mb-2">{{ project.short_title }}</div>
-<h3 class="font-headline text-2xl leading-tight group-hover/project:text-secondary transition-colors">{{ project.title }}</h3>
-</div>
-<span class="font-label text-[9px] tracking-widest text-tertiary uppercase shrink-0">{{ project.status }}</span>
-</div>
-<div class="grid grid-cols-2 gap-4 border-t border-outline-variant/10 mt-5 pt-4">
-<div>
-<span class="block font-label text-[9px] tracking-widest opacity-50 uppercase">{{ project.metric1_label }}</span>
-<span class="font-body text-sm font-medium tracking-tight">{{ project.metric1_val }}</span>
+<span class="block font-label text-xs text-on-surface-variant mb-1">{{ project.metric1_label }}</span>
+<span class="font-body text-sm font-medium">{{ project.metric1_val }}</span>
 </div>
 <div>
-<span class="block font-label text-[9px] tracking-widest opacity-50 uppercase">{{ project.metric2_label }}</span>
-<span class="font-body text-sm font-medium tracking-tight">{{ project.metric2_val }}</span>
+<span class="block font-label text-xs text-on-surface-variant mb-1">{{ project.metric2_label }}</span>
+<span class="font-body text-sm font-medium">{{ project.metric2_val }}</span>
 </div>
 </div>
 </a>

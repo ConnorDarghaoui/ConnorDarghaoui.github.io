@@ -3,11 +3,13 @@ html {
 }
 body {
     background-color: #f9f9f9;
-    background-image:
-        linear-gradient(to right, rgba(45, 52, 53, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(45, 52, 53, 0.03) 1px, transparent 1px);
-    background-size: 40px 40px;
     -webkit-font-smoothing: antialiased;
+}
+
+/* Corporate-clean headings: tight, confident sans-serif */
+.font-headline {
+    font-weight: 600;
+    letter-spacing: -0.025em;
 }
 
 body,
@@ -182,10 +184,6 @@ html.dark.theme-view-transition::view-transition-new(root) {
     }
 }
 
-.text-justify-architectural {
-    text-align: justify;
-    text-justify: inter-word;
-}
 .text-tight { letter-spacing: -0.02em; }
 .label-wide { letter-spacing: 0.05em; font-size: 0.6875rem; text-transform: uppercase; }
 
@@ -234,10 +232,8 @@ article img[src*="kroki.io"] {
     width: 100%;
 }
 
-/* Contenido después de diagramas - texto justificado */
 article p {
-    text-align: justify;
-    text-justify: inter-word;
+    line-height: 1.7;
 }
 
 .prose > * + * {
@@ -332,6 +328,19 @@ article p {
 #contact-form .form-input:focus,
 #contact-form .form-textarea:focus {
     outline: none;
+    border-color: #5f5e5e;
+    box-shadow: 0 0 0 2px rgba(95, 94, 94, 0.25);
+}
+
+/* Indicador de foco visible para navegación por teclado (a11y) */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid #5f5e5e;
+    outline-offset: 2px;
+}
+.dark a:focus-visible,
+.dark button:focus-visible {
+    outline-color: #d7d4d3;
 }
 
 /* ==========================================================================
@@ -547,7 +556,6 @@ article p {
 }
 
 /* Inversión cromática inteligente de diagramas PlantUML (Kroki.io) */
-.dark img[src*="kroki.io"],
-.dark article img {
+.dark img[src*="kroki.io"] {
     filter: invert(0.9) hue-rotate(180deg) brightness(1.15) contrast(1.05);
 }

@@ -8,13 +8,13 @@
         LUIS BONICHE
     </a>
     <div class="hidden md:flex gap-12 items-center">
-        <a class="{% if page.url == '/' or page.url == '/es/' %}text-[#5f5e5e] border-b border-[#5f5e5e] pb-1{% else %}text-[#2d3435]/60 hover:text-[#2d3435]{% endif %} font-body text-xs uppercase tracking-widest transition-colors duration-300" href="{{ site.baseurl }}{% if page.lang == 'es' %}/es{% endif %}/">{{ t.work }}</a>
-        <a class="{% if page.url contains 'about' %}text-[#5f5e5e] border-b border-[#5f5e5e] pb-1{% else %}text-[#2d3435]/60 hover:text-[#2d3435]{% endif %} font-body text-xs uppercase tracking-widest transition-colors duration-300" href="{{ site.baseurl }}{% if page.lang == 'es' %}/es{% endif %}/about/">{{ t.about }}</a>
-        <a class="{% if page.url contains 'contact' %}text-[#5f5e5e] border-b border-[#5f5e5e] pb-1{% else %}text-[#2d3435]/60 hover:text-[#2d3435]{% endif %} font-body text-xs uppercase tracking-widest transition-colors duration-300" href="{{ site.baseurl }}{% if page.lang == 'es' %}/es{% endif %}/contact/">{{ t.contact }}</a>
-        <a class="text-[#2d3435]/60 hover:text-[#2d3435] font-body text-xs uppercase tracking-widest transition-colors duration-300" href="{{ site.baseurl }}/assets/CV_Boniche_Luis_java.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+        <a class="{% if page.url == '/' or page.url == '/es/' %}text-[#5f5e5e] border-b border-[#5f5e5e] pb-1{% else %}text-[#2d3435]/60 hover:text-[#2d3435]{% endif %} font-body text-sm transition-colors duration-300" href="{{ site.baseurl }}{% if page.lang == 'es' %}/es{% endif %}/">{{ t.work }}</a>
+        <a class="{% if page.url contains 'about' %}text-[#5f5e5e] border-b border-[#5f5e5e] pb-1{% else %}text-[#2d3435]/60 hover:text-[#2d3435]{% endif %} font-body text-sm transition-colors duration-300" href="{{ site.baseurl }}{% if page.lang == 'es' %}/es{% endif %}/about/">{{ t.about }}</a>
+        <a class="{% if page.url contains 'contact' %}text-[#5f5e5e] border-b border-[#5f5e5e] pb-1{% else %}text-[#2d3435]/60 hover:text-[#2d3435]{% endif %} font-body text-sm transition-colors duration-300" href="{{ site.baseurl }}{% if page.lang == 'es' %}/es{% endif %}/contact/">{{ t.contact }}</a>
+        <a class="text-[#2d3435]/60 hover:text-[#2d3435] font-body text-sm transition-colors duration-300" href="{{ site.baseurl }}/assets/CV_Luis_Boniche_Data_Engineer.pdf" target="_blank" rel="noopener noreferrer">CV</a>
         <div class="flex gap-2 ml-4 border-l border-outline-variant/30 pl-4 items-center">
-            <a href="{{ site.baseurl }}{{ clean_path }}" class="text-xs uppercase tracking-widest {% if page.lang == 'en' or page.lang == nil %}text-[#2d3435] font-bold{% else %}text-[#2d3435]/60{% endif %}">EN</a>
-            <a href="{{ site.baseurl }}/es{{ clean_path }}" class="text-xs uppercase tracking-widest {% if page.lang == 'es' %}text-[#2d3435] font-bold{% else %}text-[#2d3435]/60{% endif %}">ES</a>
+            <a href="{{ site.baseurl }}{{ clean_path }}" class="text-sm {% if page.lang == 'en' or page.lang == nil %}text-[#2d3435] font-bold{% else %}text-[#2d3435]/60{% endif %}">EN</a>
+            <a href="{{ site.baseurl }}/es{{ clean_path }}" class="text-sm {% if page.lang == 'es' %}text-[#2d3435] font-bold{% else %}text-[#2d3435]/60{% endif %}">ES</a>
             <button class="dark-mode-toggle ml-3 flex items-center p-1 text-[#2d3435]/60 hover:text-[#2d3435] dark:text-[#f9f9f9]/60 dark:hover:text-[#f9f9f9] transition-colors" aria-label="Toggle dark mode">
                 <svg class="theme-icon w-[18px] h-[18px]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="theme-icon-moon" d="M12 3a6.8 6.8 0 0 0 9 9 9 9 0 1 1-9-9Z"/><g class="theme-icon-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></g></svg>
             </button>
@@ -22,8 +22,8 @@
     </div>
     <div class="flex items-center gap-4 md:hidden">
         <div class="flex gap-2 items-center">
-            <a href="{{ site.baseurl }}{{ clean_path }}" class="text-xs uppercase tracking-widest {% if page.lang == 'en' or page.lang == nil %}text-[#2d3435] font-bold{% else %}text-[#2d3435]/60{% endif %}">EN</a>
-            <a href="{{ site.baseurl }}/es{{ clean_path }}" class="text-xs uppercase tracking-widest {% if page.lang == 'es' %}text-[#2d3435] font-bold{% else %}text-[#2d3435]/60{% endif %}">ES</a>
+            <a href="{{ site.baseurl }}{{ clean_path }}" class="text-sm {% if page.lang == 'en' or page.lang == nil %}text-[#2d3435] font-bold{% else %}text-[#2d3435]/60{% endif %}">EN</a>
+            <a href="{{ site.baseurl }}/es{{ clean_path }}" class="text-sm {% if page.lang == 'es' %}text-[#2d3435] font-bold{% else %}text-[#2d3435]/60{% endif %}">ES</a>
             <button class="dark-mode-toggle ml-2 flex items-center p-1 text-[#2d3435]/60 hover:text-[#2d3435] dark:text-[#f9f9f9]/60 dark:hover:text-[#f9f9f9] transition-colors" aria-label="Toggle dark mode">
                 <svg class="theme-icon w-[18px] h-[18px]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="theme-icon-moon" d="M12 3a6.8 6.8 0 0 0 9 9 9 9 0 1 1-9-9Z"/><g class="theme-icon-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></g></svg>
             </button>
@@ -38,10 +38,10 @@
 <div id="mobile-menu" class="hidden md:hidden border-t border-[#2d3435]/5 bg-[#f9f9f9]/95 backdrop-blur-md px-6 py-5">
     <nav aria-label="Mobile navigation">
         <div class="flex flex-col gap-6">
-            <a class="{% if page.url == '/' or page.url == '/es/' %}text-[#5f5e5e] font-medium{% else %}text-[#2d3435]/60 hover:text-[#2d3435]{% endif %} font-body text-xs uppercase tracking-widest transition-colors duration-300" href="{{ site.baseurl }}{% if page.lang == 'es' %}/es{% endif %}/">{{ t.work }}</a>
-            <a class="{% if page.url contains 'about' %}text-[#5f5e5e] font-medium{% else %}text-[#2d3435]/60 hover:text-[#2d3435]{% endif %} font-body text-xs uppercase tracking-widest transition-colors duration-300" href="{{ site.baseurl }}{% if page.lang == 'es' %}/es{% endif %}/about/">{{ t.about }}</a>
-            <a class="{% if page.url contains 'contact' %}text-[#5f5e5e] font-medium{% else %}text-[#2d3435]/60 hover:text-[#2d3435]{% endif %} font-body text-xs uppercase tracking-widest transition-colors duration-300" href="{{ site.baseurl }}{% if page.lang == 'es' %}/es{% endif %}/contact/">{{ t.contact }}</a>
-            <a class="text-[#2d3435]/60 hover:text-[#2d3435] font-body text-xs uppercase tracking-widest transition-colors duration-300" href="{{ site.baseurl }}/assets/CV_Boniche_Luis_java.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+            <a class="{% if page.url == '/' or page.url == '/es/' %}text-[#5f5e5e] font-medium{% else %}text-[#2d3435]/60 hover:text-[#2d3435]{% endif %} font-body text-sm transition-colors duration-300" href="{{ site.baseurl }}{% if page.lang == 'es' %}/es{% endif %}/">{{ t.work }}</a>
+            <a class="{% if page.url contains 'about' %}text-[#5f5e5e] font-medium{% else %}text-[#2d3435]/60 hover:text-[#2d3435]{% endif %} font-body text-sm transition-colors duration-300" href="{{ site.baseurl }}{% if page.lang == 'es' %}/es{% endif %}/about/">{{ t.about }}</a>
+            <a class="{% if page.url contains 'contact' %}text-[#5f5e5e] font-medium{% else %}text-[#2d3435]/60 hover:text-[#2d3435]{% endif %} font-body text-sm transition-colors duration-300" href="{{ site.baseurl }}{% if page.lang == 'es' %}/es{% endif %}/contact/">{{ t.contact }}</a>
+            <a class="text-[#2d3435]/60 hover:text-[#2d3435] font-body text-sm transition-colors duration-300" href="{{ site.baseurl }}/assets/CV_Luis_Boniche_Data_Engineer.pdf" target="_blank" rel="noopener noreferrer">CV</a>
         </div>
     </nav>
 </div>

@@ -15,8 +15,8 @@
     /**
      * Clases CSS para los estados de los botones del menú de filtros
      */
-    var ACTIVE_CLASSES = ['text-[#5f5e5e]', 'border-[#5f5e5e]', 'font-semibold'];
-    var INACTIVE_CLASSES = ['text-[#2d3435]/60', 'hover:text-[#2d3435]', 'border-transparent'];
+    var ACTIVE_CLASSES = ['bg-secondary', 'text-on-secondary'];
+    var INACTIVE_CLASSES = ['bg-surface-container-low', 'text-on-surface-variant', 'hover:text-on-surface'];
 
     /**
      * Inicializa el filtrado interactivo de proyectos
