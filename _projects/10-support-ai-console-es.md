@@ -2,7 +2,7 @@
 layout: project
 title: "Consola de Soporte al Cliente con IA"
 short_title: "Fullstack AI Support"
-image: "/assets/img/ai-support.webp"
+image: "/assets/img/diagrams/ai-support.png"
 status: "DEPLOYED"
 metric1_label: "Primera Respuesta"
 metric1_val: "-42% Tiempo"
@@ -10,7 +10,7 @@ metric2_label: "Stack"
 metric2_val: "FastAPI / React / RAG"
 align: right
 lang: es
-order: 4
+order: 6
 category: fullstack
 ---
 Una consola de soporte fullstack que unifica conversaciones, recuperación de conocimiento y flujo del agente en una sola superficie. Un pipeline RAG redacta respuestas aterrizadas con citas; un humano siempre aprueba antes de enviar. El tiempo de primera respuesta bajó 42%, los agentes aceptan el 78% de los borradores tal cual, y la precisión auditada es 99.2%.

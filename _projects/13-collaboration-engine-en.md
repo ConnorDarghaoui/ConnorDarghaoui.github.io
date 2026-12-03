@@ -2,7 +2,7 @@
 layout: project
 title: "Real-time Collaboration Engine"
 short_title: "Fullstack Sync"
-image: "/assets/img/collaboration.webp"
+image: "/assets/img/diagrams/collaboration.png"
 status: "PLATFORM"
 metric1_label: "Sync Latency"
 metric1_val: "< 30ms"
@@ -10,7 +10,7 @@ metric2_label: "Stack"
 metric2_val: "WebSockets / CRDTs / Elixir"
 align: left
 lang: en
-order: 2
+order: 8
 category: fullstack
 ---
 A real-time multi-user editing engine built on Yjs CRDTs and Elixir/Phoenix WebSockets. Conflicts resolve mathematically instead of overwriting, edits sync in under 30 ms, and the stateless gateway forwards compact binary deltas. Data-conflict reports dropped 99.8% and WebSocket infrastructure cost 65%.

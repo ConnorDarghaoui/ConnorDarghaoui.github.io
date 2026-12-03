@@ -2,7 +2,7 @@
 layout: project
 title: "Portal B2B Marketplace"
 short_title: "Microservicios"
-image: "/assets/img/microservices.webp"
+image: "/assets/img/diagrams/microservices.png"
 status: "LIVE"
 metric1_label: "Tiempo de Respuesta"
 metric1_val: "-25% Latencia"

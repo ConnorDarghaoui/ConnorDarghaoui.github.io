@@ -2,7 +2,7 @@
 layout: project
 title: "Dashboards de Datos Operativos"
 short_title: "Automatización & BI"
-image: "/assets/img/dashboards.webp"
+image: "/assets/img/diagrams/dashboards.png"
 status: "OPTIMIZADO"
 metric1_label: "Automatización"
 metric1_val: "Python / SQL"
@@ -10,7 +10,7 @@ metric2_label: "Reportes"
 metric2_val: "Tableau Server"
 align: right
 lang: es
-order: 12
+order: 9
 category: analytics
 ---
 Un pipeline de BI automatizado que limpia, deduplica y unifica los datos operativos en el origen antes de que lleguen a un dashboard. El ETL en Python/Airflow alimenta una capa semántica SQL en PostgreSQL, que sirve a Tableau. La preparación manual de reportes bajó de 24 horas/semana a cero, y la carga de dashboards de 45s a menos de 3s.

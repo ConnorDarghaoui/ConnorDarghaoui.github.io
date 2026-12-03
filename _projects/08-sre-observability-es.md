@@ -2,7 +2,7 @@
 layout: project
 title: "Torre de Control SRE y Observabilidad"
 short_title: "SRE & Observabilidad"
-image: "/assets/img/sre-observability.webp"
+image: "/assets/img/diagrams/sre-observability.png"
 status: "ROBUSTO"
 metric1_label: "Confiabilidad"
 metric1_val: "99.95% SLO"
@@ -10,7 +10,7 @@ metric2_label: "Stack"
 metric2_val: "OpenTelemetry / Prometheus"
 align: right
 lang: es
-order: 6
+order: 7
 category: data
 ---
 Una plataforma SRE que reemplazó logs fragmentados y alertas estáticas de CPU con telemetría unificada, objetivos de nivel de servicio y alertas basadas en presupuesto de error. Las alertas se disparan por impacto al cliente, no por ruido — reduciendo el MTTR 68% (52 → 16 min) y los falsos positivos 85%, contra un SLO de disponibilidad del 99.95%.

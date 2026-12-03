@@ -2,7 +2,7 @@
 layout: project
 title: "Dynamic Internal Tool Builder"
 short_title: "Fullstack Low-Code"
-image: "/assets/img/tool-builder.webp"
+image: "/assets/img/diagrams/tool-builder.png"
 status: "PLATFORM"
 metric1_label: "Dev Velocity"
 metric1_val: "+300%"
@@ -10,7 +10,7 @@ metric2_label: "Stack"
 metric2_val: "React / Node.js / JSONB"
 align: right
 lang: en
-order: 1
+order: 2
 category: fullstack
 ---
 A low-code platform that lets non-technical staff assemble their own internal dashboards and admin consoles by drag-and-drop. UIs are stored as JSONB schemas and rendered by a React engine; all data access goes through one parameterized, RBAC-checked query layer. New tools went from a two-week build to under four hours — 300% faster — and cut internal engineering tickets 75%.

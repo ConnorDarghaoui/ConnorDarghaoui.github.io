@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-197.0 -359.8 1848.0 1039.5" width="1600" height="900" font-family="Inter, 'Noto Sans', system-ui, sans-serif">
+<defs>
+<pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#e8ebeb"/></pattern>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8f999b"/></marker>
+<marker id="arrow-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M10 0L0 5L10 10z" fill="#8f999b"/></marker>
+</defs>
+<rect x="-197.0" y="-359.8" width="1848.0" height="1039.5" fill="#ffffff"/>
+<rect x="-197.0" y="-359.8" width="1848.0" height="1039.5" fill="url(#dots)"/>
+<rect x="-141.0" y="-98.0" width="282.0" height="516.0" rx="18" fill="none" stroke="#8f999b" stroke-width="2" stroke-dasharray="10 8"/><text x="-123.0" y="-70.0" font-size="18" font-weight="600" letter-spacing="2" fill="#6f797b">SERVICES</text>
+<rect x="225.0" y="-34.5" width="1030.0" height="406.5" rx="18" fill="none" stroke="#8f999b" stroke-width="2" stroke-dasharray="10 8"/><text x="243.0" y="-6.5" font-size="18" font-weight="600" letter-spacing="2" fill="#6f797b">OBSERVABILITY STACK</text>
+<path d="M115.0 0.0H185.0V175.0H251.0" stroke="#8f999b" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M115.0 175.0H251.0" stroke="#8f999b" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M115.0 350.0H185.0V175.0H251.0" stroke="#8f999b" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M485.0 175.0H555.0V87.5H621.0" stroke="#8f999b" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M485.0 175.0H555.0V280.0H621.0" stroke="#8f999b" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M855.0 87.5H991.0" stroke="#8f999b" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M1225.0 87.5H1361.0" stroke="#8f999b" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/><text x="1293.0" y="77.5" text-anchor="middle" font-size="18" fill="#6f797b" stroke="#ffffff" stroke-width="6" paint-order="stroke">page</text>
+<rect x="-115.0" y="-42.0" width="230" height="84" rx="12" fill="#ffffff" stroke="#2d3435" stroke-width="2.5"/><text x="0.0" y="10.0" text-anchor="middle" font-size="28" font-weight="600" fill="#2d3435">API</text>
+<rect x="-115.0" y="133.0" width="230" height="84" rx="12" fill="#ffffff" stroke="#2d3435" stroke-width="2.5"/><text x="0.0" y="185.0" text-anchor="middle" font-size="28" font-weight="600" fill="#2d3435">Workers</text>
+<rect x="-115.0" y="308.0" width="230" height="84" rx="12" fill="#ffffff" stroke="#2d3435" stroke-width="2.5"/><text x="0.0" y="360.0" text-anchor="middle" font-size="28" font-weight="600" fill="#2d3435">ETL jobs</text>
+<rect x="255.0" y="119.0" width="230" height="112" rx="12" fill="#2d3435" stroke="#2d3435" stroke-width="2.5"/><text x="370.0" y="171.0" text-anchor="middle" font-size="28" font-weight="600" fill="#ffffff">OTel</text><text x="370.0" y="199.0" text-anchor="middle" font-size="20" fill="#d7dcdd">collector</text>
+<path d="M625.0 39.5V135.5A115.0 14 0 0 0 855.0 135.5V39.5" fill="#ffffff" stroke="#2d3435" stroke-width="2.5"/><ellipse cx="740.0" cy="39.5" rx="115.0" ry="14" fill="#ffffff" stroke="#2d3435" stroke-width="2.5"/><text x="740.0" y="91.5" text-anchor="middle" font-size="28" font-weight="600" fill="#2d3435">Prometheus</text><text x="740.0" y="119.5" text-anchor="middle" font-size="20" fill="#6f797b">metrics</text>
+<path d="M625.0 232.0V328.0A115.0 14 0 0 0 855.0 328.0V232.0" fill="#ffffff" stroke="#2d3435" stroke-width="2.5"/><ellipse cx="740.0" cy="232.0" rx="115.0" ry="14" fill="#ffffff" stroke="#2d3435" stroke-width="2.5"/><text x="740.0" y="284.0" text-anchor="middle" font-size="28" font-weight="600" fill="#2d3435">Loki</text><text x="740.0" y="312.0" text-anchor="middle" font-size="20" fill="#6f797b">logs</text>
+<rect x="995.0" y="31.5" width="230" height="112" rx="12" fill="#ffffff" stroke="#2d3435" stroke-width="2.5"/><text x="1110.0" y="83.5" text-anchor="middle" font-size="28" font-weight="600" fill="#2d3435">Alertmanager</text><text x="1110.0" y="111.5" text-anchor="middle" font-size="20" fill="#6f797b">SLO burn rate</text>
+<rect x="1365.0" y="31.5" width="230" height="112" rx="12" fill="#ffffff" stroke="#2d3435" stroke-width="2.5" stroke-dasharray="8 6"/><text x="1480.0" y="83.5" text-anchor="middle" font-size="28" font-weight="600" fill="#2d3435">PagerDuty</text><text x="1480.0" y="111.5" text-anchor="middle" font-size="20" fill="#6f797b">on-call</text>
+</svg>

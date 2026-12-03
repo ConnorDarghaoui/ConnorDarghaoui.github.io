@@ -2,7 +2,7 @@
 layout: project
 title: "Bot Telegram NL2SQL para Cadena de Herramientas"
 short_title: "Bot Telegram NL2SQL"
-image: "/assets/img/llm-inventory.webp"
+image: "/assets/img/diagrams/llm-inventory.png"
 status: "DESPLEGADO"
 metric1_label: "Motor NL2SQL"
 metric1_val: "DeepSeek / LangChain"
@@ -10,7 +10,7 @@ metric2_label: "Interfaz"
 metric2_val: "API de Telegram"
 align: left
 lang: es
-order: 5
+order: 12
 category: fullstack
 ---
 Un bot de Telegram que le permite a un dueño de negocio no técnico preguntar sobre ventas e inventario en lenguaje natural y recibir la respuesta en segundos. Un pipeline NL2SQL sobre DeepSeek traduce la pregunta a SQL, la ejecuta contra una réplica PostgreSQL de solo lectura tras guardrails estrictos, y responde en lenguaje natural. La precisión de consultas es 96.5%, y el tiempo de respuesta bajó de una cola de reportes de 48 horas a ~3 segundos.

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-171.0 -273.2 1478.0 831.4" width="1600" height="900" font-family="Inter, 'Noto Sans', system-ui, sans-serif">
+<defs>
+<pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#e8ebeb"/></pattern>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8f999b"/></marker>
+<marker id="arrow-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M10 0L0 5L10 10z" fill="#8f999b"/></marker>
+</defs>
+<rect x="-171.0" y="-273.2" width="1478.0" height="831.4" fill="#ffffff"/>
+<rect x="-171.0" y="-273.2" width="1478.0" height="831.4" fill="url(#dots)"/>
+<rect x="229.0" y="-112.0" width="282.0" height="386.5" rx="18" fill="none" stroke="#8f999b" stroke-width="2" stroke-dasharray="10 8"/><text x="247.0" y="-84.0" font-size="18" font-weight="600" letter-spacing="2" fill="#6f797b">WEB APP</text>
+<rect x="599.0" y="-21.749999999999986" width="652.0" height="418.75" rx="18" fill="none" stroke="#8f999b" stroke-width="2" stroke-dasharray="10 8"/><text x="617.0" y="6.250000000000014" font-size="18" font-weight="600" letter-spacing="2" fill="#6f797b">BACKEND</text>
+<path d="M115.0 0.0H251.0" stroke="#8f999b" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M115.0 192.50000000000003H251.0" stroke="#8f999b" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M485.0 0.0H555.0V96.25000000000001H621.0" stroke="#8f999b" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M485.0 192.50000000000003H555.0V96.25000000000001H621.0" stroke="#8f999b" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M740.0 152.25V255.0" stroke="#8f999b" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M855.0 96.25000000000001H991.0" stroke="#8f999b" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<circle cx="0.0" cy="-42.0" r="16" fill="#ffffff" stroke="#2d3435" stroke-width="2.5"/><path d="M-30.0 6.0Q-30.0 -20.0 0.0 -20.0Q30.0 -20.0 30.0 6.0" fill="#ffffff" stroke="#2d3435" stroke-width="2.5"/><text x="0.0" y="38.0" text-anchor="middle" font-size="28" font-weight="600" fill="#2d3435">Ops manager</text>
+<circle cx="0.0" cy="150.50000000000003" r="16" fill="#ffffff" stroke="#2d3435" stroke-width="2.5"/><path d="M-30.0 198.50000000000003Q-30.0 172.50000000000003 0.0 172.50000000000003Q30.0 172.50000000000003 30.0 198.50000000000003" fill="#ffffff" stroke="#2d3435" stroke-width="2.5"/><text x="0.0" y="230.50000000000003" text-anchor="middle" font-size="28" font-weight="600" fill="#2d3435">Staff</text>
+<rect x="255.0" y="-56.0" width="230" height="112" rx="12" fill="#2d3435" stroke="#2d3435" stroke-width="2.5"/><text x="370.0" y="-4.0" text-anchor="middle" font-size="28" font-weight="600" fill="#ffffff">Builder</text><text x="370.0" y="24.0" text-anchor="middle" font-size="20" fill="#d7dcdd">drag and drop</text>
+<rect x="255.0" y="136.50000000000003" width="230" height="112" rx="12" fill="#ffffff" stroke="#2d3435" stroke-width="2.5"/><text x="370.0" y="188.50000000000003" text-anchor="middle" font-size="28" font-weight="600" fill="#2d3435">Renderer</text><text x="370.0" y="216.50000000000003" text-anchor="middle" font-size="20" fill="#6f797b">React</text>
+<rect x="625.0" y="40.250000000000014" width="230" height="112" rx="12" fill="#ffffff" stroke="#2d3435" stroke-width="2.5"/><text x="740.0" y="92.25000000000001" text-anchor="middle" font-size="28" font-weight="600" fill="#2d3435">API</text><text x="740.0" y="120.25000000000001" text-anchor="middle" font-size="20" fill="#6f797b">Node / Express</text>
+<rect x="625.0" y="259.0" width="230" height="112" rx="12" fill="#ffffff" stroke="#2d3435" stroke-width="2.5"/><text x="740.0" y="311.0" text-anchor="middle" font-size="28" font-weight="600" fill="#2d3435">Logic parser</text><text x="740.0" y="339.0" text-anchor="middle" font-size="20" fill="#6f797b">expressions</text>
+<path d="M995.0 48.250000000000014V144.25A115.0 14 0 0 0 1225.0 144.25V48.250000000000014" fill="#ffffff" stroke="#2d3435" stroke-width="2.5"/><ellipse cx="1110.0" cy="48.250000000000014" rx="115.0" ry="14" fill="#ffffff" stroke="#2d3435" stroke-width="2.5"/><text x="1110.0" y="100.25000000000001" text-anchor="middle" font-size="28" font-weight="600" fill="#2d3435">PostgreSQL</text><text x="1110.0" y="128.25" text-anchor="middle" font-size="20" fill="#6f797b">JSONB schemas</text>
+</svg>

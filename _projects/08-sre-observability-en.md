@@ -2,7 +2,7 @@
 layout: project
 title: "SRE Observability Control Tower"
 short_title: "SRE & Observability"
-image: "/assets/img/sre-observability.webp"
+image: "/assets/img/diagrams/sre-observability.png"
 status: "HARDENED"
 metric1_label: "Reliability"
 metric1_val: "99.95% SLO"
@@ -10,7 +10,7 @@ metric2_label: "Stack"
 metric2_val: "OpenTelemetry / Prometheus"
 align: right
 lang: en
-order: 6
+order: 7
 category: data
 ---
 An SRE platform that replaced fragmented logs and static CPU alerts with unified telemetry, service-level objectives, and error-budget-based alerting. Alerts fire on customer impact, not noise — cutting MTTR 68% (52 → 16 min) and false positives 85%, against a 99.95% availability SLO.

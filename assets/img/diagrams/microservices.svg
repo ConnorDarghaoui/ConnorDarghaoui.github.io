@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-171.0 -346.6 1848.0 1039.5" width="1600" height="900" font-family="Inter, 'Noto Sans', system-ui, sans-serif">
+<defs>
+<pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#e8ebeb"/></pattern>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8f999b"/></marker>
+<marker id="arrow-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M10 0L0 5L10 10z" fill="#8f999b"/></marker>
+</defs>
+<rect x="-171.0" y="-346.6" width="1848.0" height="1039.5" fill="#ffffff"/>
+<rect x="-171.0" y="-346.6" width="1848.0" height="1039.5" fill="url(#dots)"/>
+<rect x="969.0" y="-118.0" width="652.0" height="381.0" rx="18" fill="none" stroke="#8f999b" stroke-width="2" stroke-dasharray="10 8"/><text x="987.0" y="-90.0" font-size="18" font-weight="600" letter-spacing="2" fill="#6f797b">NEW SERVICES</text>
+<rect x="969.0" y="258.25" width="652.0" height="206.0" rx="18" fill="none" stroke="#8f999b" stroke-width="2" stroke-dasharray="10 8"/><text x="987.0" y="286.25" font-size="18" font-weight="600" letter-spacing="2" fill="#6f797b">LEGACY</text>
+<path d="M115.0 175.0H251.0" stroke="#8f999b" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M485.0 175.0H621.0" stroke="#8f999b" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/><text x="553.0" y="165.0" text-anchor="middle" font-size="18" fill="#6f797b" stroke="#ffffff" stroke-width="6" paint-order="stroke">HTTPS</text>
+<path d="M855.0 175.0H925.0V0.0H991.0" stroke="#8f999b" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M855.0 175.0H991.0" stroke="#8f999b" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M855.0 175.0H925.0V376.25H991.0" stroke="#8f999b" stroke-width="2.5" fill="none" stroke-dasharray="9 7" marker-end="url(#arrow)"/>
+<path d="M1225.0 0.0H1361.0" stroke="#8f999b" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M1225.0 175.0H1361.0" stroke="#8f999b" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M1225.0 376.25H1361.0" stroke="#8f999b" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<circle cx="0.0" cy="133.0" r="16" fill="#ffffff" stroke="#2d3435" stroke-width="2.5"/><path d="M-30.0 181.0Q-30.0 155.0 0.0 155.0Q30.0 155.0 30.0 181.0" fill="#ffffff" stroke="#2d3435" stroke-width="2.5"/><text x="0.0" y="213.0" text-anchor="middle" font-size="28" font-weight="600" fill="#2d3435">Buyer</text>
+<rect x="255.0" y="119.0" width="230" height="112" rx="12" fill="#ffffff" stroke="#2d3435" stroke-width="2.5"/><text x="370.0" y="171.0" text-anchor="middle" font-size="28" font-weight="600" fill="#2d3435">Portal</text><text x="370.0" y="199.0" text-anchor="middle" font-size="20" fill="#6f797b">Vue 3</text>
+<rect x="625.0" y="119.0" width="230" height="112" rx="12" fill="#2d3435" stroke="#2d3435" stroke-width="2.5"/><text x="740.0" y="171.0" text-anchor="middle" font-size="28" font-weight="600" fill="#ffffff">Kong</text><text x="740.0" y="199.0" text-anchor="middle" font-size="20" fill="#d7dcdd">strangler routing</text>
+<rect x="995.0" y="-56.0" width="230" height="112" rx="12" fill="#ffffff" stroke="#2d3435" stroke-width="2.5"/><text x="1110.0" y="-4.0" text-anchor="middle" font-size="28" font-weight="600" fill="#2d3435">Orders</text><text x="1110.0" y="24.0" text-anchor="middle" font-size="20" fill="#6f797b">Quarkus</text>
+<rect x="995.0" y="119.0" width="230" height="112" rx="12" fill="#ffffff" stroke="#2d3435" stroke-width="2.5"/><text x="1110.0" y="171.0" text-anchor="middle" font-size="28" font-weight="600" fill="#2d3435">Inventory</text><text x="1110.0" y="199.0" text-anchor="middle" font-size="20" fill="#6f797b">Quarkus</text>
+<rect x="995.0" y="320.25" width="230" height="112" rx="12" fill="#ffffff" stroke="#2d3435" stroke-width="2.5"/><text x="1110.0" y="372.25" text-anchor="middle" font-size="28" font-weight="600" fill="#2d3435">Monolith</text><text x="1110.0" y="400.25" text-anchor="middle" font-size="20" fill="#6f797b">Spring Boot</text>
+<path d="M1365.0 -48.0V48.0A115.0 14 0 0 0 1595.0 48.0V-48.0" fill="#ffffff" stroke="#2d3435" stroke-width="2.5"/><ellipse cx="1480.0" cy="-48.0" rx="115.0" ry="14" fill="#ffffff" stroke="#2d3435" stroke-width="2.5"/><text x="1480.0" y="18.0" text-anchor="middle" font-size="28" font-weight="600" fill="#2d3435">Orders DB</text>
+<path d="M1365.0 127.0V223.0A115.0 14 0 0 0 1595.0 223.0V127.0" fill="#ffffff" stroke="#2d3435" stroke-width="2.5"/><ellipse cx="1480.0" cy="127.0" rx="115.0" ry="14" fill="#ffffff" stroke="#2d3435" stroke-width="2.5"/><text x="1480.0" y="193.0" text-anchor="middle" font-size="28" font-weight="600" fill="#2d3435">Stock DB</text>
+<path d="M1365.0 328.25V424.25A115.0 14 0 0 0 1595.0 424.25V328.25" fill="#ffffff" stroke="#2d3435" stroke-width="2.5"/><ellipse cx="1480.0" cy="328.25" rx="115.0" ry="14" fill="#ffffff" stroke="#2d3435" stroke-width="2.5"/><text x="1480.0" y="394.25" text-anchor="middle" font-size="28" font-weight="600" fill="#2d3435">Legacy DB</text>
+</svg>

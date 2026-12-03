@@ -2,7 +2,7 @@
 layout: project
 title: "Real-Time Anomaly Engine"
 short_title: "Streaming Analytics"
-image: "/assets/img/streaming.webp"
+image: "/assets/img/diagrams/streaming.png"
 status: "ACTIVE"
 metric1_label: "Latency"
 metric1_val: "< 50ms"
@@ -10,7 +10,7 @@ metric2_label: "Engine"
 metric2_val: "Apache Flink / Kafka"
 align: right
 lang: en
-order: 8
+order: 3
 category: data
 ---
 A stateful streaming engine on Apache Flink and Kafka that ingests thousands of events per second and fires anomaly alerts in under 50 ms. It replaced overnight batch detection — which surfaced fraud and outages hours after the damage was done — with a real-time reflex that blocks compromised accounts before transactions clear.

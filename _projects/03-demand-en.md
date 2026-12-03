@@ -2,7 +2,7 @@
 layout: project
 title: "Demand Forecasting Engine"
 short_title: "Predictive Modeling"
-image: "/assets/img/demand.webp"
+image: "/assets/img/diagrams/demand.png"
 status: "RUNNING"
 metric1_label: "Data Volume"
 metric1_val: "~50M Records"
@@ -10,7 +10,7 @@ metric2_label: "Engine"
 metric2_val: "PyMC / BigQuery"
 align: left
 lang: en
-order: 11
+order: 5
 category: analytics
 ---
 A Bayesian inventory-demand forecaster built on PyMC and orchestrated with MLflow, trained on ~50M transactional records aggregated in BigQuery. Instead of a single guessed number, it outputs probability distributions — so planners size safety stock against real uncertainty. Forecast error (MAPE) fell from 28% to 11%.

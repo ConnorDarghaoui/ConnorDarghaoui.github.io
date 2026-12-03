@@ -2,7 +2,7 @@
 layout: project
 title: "GitOps Cloud Infrastructure"
 short_title: "Cloud & GitOps"
-image: "/assets/img/infrastructure.webp"
+image: "/assets/img/diagrams/infrastructure.png"
 status: "IMMUTABLE"
 metric1_label: "Uptime"
 metric1_val: "99.99% (Multi-AZ)"
@@ -10,7 +10,7 @@ metric2_label: "Automation"
 metric2_val: "Terraform / Kubernetes"
 align: left
 lang: en
-order: 7
+order: 11
 category: data
 ---
 The entire infrastructure declared as code (Terraform) and reconciled by a pull-based GitOps loop (ArgoCD), so production is never changed by hand. Deploys dropped from a 30-minute manual ritual to under 4 minutes, the cluster can be rebuilt from scratch in under 12 minutes, and uptime holds at 99.99% across multiple availability zones.

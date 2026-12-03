@@ -2,7 +2,7 @@
 layout: project
 title: "Motor de Anomalías en Tiempo Real"
 short_title: "Streaming Analytics"
-image: "/assets/img/streaming.webp"
+image: "/assets/img/diagrams/streaming.png"
 status: "ACTIVO"
 metric1_label: "Latencia"
 metric1_val: "< 50ms"
@@ -10,7 +10,7 @@ metric2_label: "Motor"
 metric2_val: "Apache Flink / Kafka"
 align: right
 lang: es
-order: 8
+order: 3
 category: data
 ---
 Un motor de streaming con estado sobre Apache Flink y Kafka que ingiere miles de eventos por segundo y dispara alertas de anomalías en menos de 50 ms. Reemplazó la detección por lotes nocturna — que revelaba fraudes y caídas horas después del daño — con un reflejo en tiempo real que bloquea cuentas comprometidas antes de que las transacciones se liquiden.

@@ -2,7 +2,7 @@
 layout: project
 title: "Fullstack Experimentation Platform"
 short_title: "A/B Testing Platform"
-image: "/assets/img/experimentation.webp"
+image: "/assets/img/diagrams/experimentation.png"
 status: "OPTIMIZED"
 metric1_label: "Experiments"
 metric1_val: "85+ / Quarter"

@@ -2,7 +2,7 @@
 layout: project
 title: "Arquitectura de Datos Medallion"
 short_title: "Infraestructura de Datos"
-image: "/assets/img/medallion.webp"
+image: "/assets/img/diagrams/medallion.png"
 status: "ACTIVO"
 metric1_label: "Stack"
 metric1_val: "Snowflake / dbt / Spark"
@@ -10,7 +10,7 @@ metric2_label: "Framework"
 metric2_val: "Arquitectura Medallion"
 align: left
 lang: es
-order: 9
+order: 1
 category: data
 ---
 Un lakehouse de tres capas (Bronce → Plata → Oro) que le dio a varios equipos de producto una única fuente de analítica confiable. Construido sobre Kafka para la ingesta, Spark para la transformación y dbt para la lógica de negocio — con validación de esquema y cuarentena integradas en cada transición de capa.

@@ -2,7 +2,7 @@
 layout: project
 title: "Plataforma SaaS B2B Multi-tenant"
 short_title: "Fullstack SaaS"
-image: "/assets/img/saas-multitenant.webp"
+image: "/assets/img/diagrams/saas-multitenant.png"
 status: "LIVE"
 metric1_label: "Tenants"
 metric1_val: "120+ Activos"
@@ -10,7 +10,7 @@ metric2_label: "Backend"
 metric2_val: "Node.js / PostgreSQL"
 align: left
 lang: es
-order: 3
+order: 4
 category: fullstack
 ---
 Una plataforma SaaS B2B fullstack donde el aislamiento entre tenants lo impone la base de datos, no la disciplina del desarrollador. Row-Level Security de PostgreSQL, contexto de tenant resuelto por JWT, RBAC y billing por suscripción permiten que 120+ tenants compartan un solo clúster con cero fugas cruzadas — y el onboarding bajó de 24 horas a menos de 5 segundos.

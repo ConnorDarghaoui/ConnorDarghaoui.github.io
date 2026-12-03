@@ -2,7 +2,7 @@
 layout: project
 title: "AI Customer Support Console"
 short_title: "Fullstack AI Support"
-image: "/assets/img/ai-support.webp"
+image: "/assets/img/diagrams/ai-support.png"
 status: "DEPLOYED"
 metric1_label: "First Response"
 metric1_val: "-42% Time"
@@ -10,7 +10,7 @@ metric2_label: "Stack"
 metric2_val: "FastAPI / React / RAG"
 align: right
 lang: en
-order: 4
+order: 6
 category: fullstack
 ---
 A fullstack support console that unifies conversations, knowledge retrieval, and agent workflow in one surface. A RAG pipeline drafts grounded answers with citations; a human always approves before sending. First-response time dropped 42%, agents accept 78% of drafts as-is, and audited factual accuracy is 99.2%.

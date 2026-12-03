@@ -2,7 +2,7 @@
 layout: project
 title: "Medallion Data Architecture"
 short_title: "Data Infrastructure"
-image: "/assets/img/medallion.webp"
+image: "/assets/img/diagrams/medallion.png"
 status: "ACTIVE"
 metric1_label: "Stack"
 metric1_val: "Snowflake / dbt / Spark"
@@ -10,7 +10,7 @@ metric2_label: "Framework"
 metric2_val: "Medallion Architecture"
 align: left
 lang: en
-order: 9
+order: 1
 category: data
 ---
 A three-layer lakehouse (Bronze → Silver → Gold) that gave multiple product teams a single, trusted source of analytics. Built on Kafka for ingestion, Spark for transformation, and dbt for business logic — with schema validation and quarantine built into every layer transition.

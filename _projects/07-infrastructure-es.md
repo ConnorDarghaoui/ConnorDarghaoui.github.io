@@ -2,7 +2,7 @@
 layout: project
 title: "Infraestructura Cloud GitOps"
 short_title: "Cloud & GitOps"
-image: "/assets/img/infrastructure.webp"
+image: "/assets/img/diagrams/infrastructure.png"
 status: "INMUTABLE"
 metric1_label: "Disponibilidad"
 metric1_val: "99.99% (Multi-AZ)"
@@ -10,7 +10,7 @@ metric2_label: "Automatización"
 metric2_val: "Terraform / Kubernetes"
 align: left
 lang: es
-order: 7
+order: 11
 category: data
 ---
 Toda la infraestructura declarada como código (Terraform) y reconciliada por un ciclo GitOps basado en pull (ArgoCD), para que producción nunca se modifique a mano. Los despliegues bajaron de un ritual manual de 30 minutos a menos de 4, el clúster se puede reconstruir desde cero en menos de 12 minutos, y la disponibilidad se mantiene en 99.99% en múltiples zonas.

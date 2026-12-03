@@ -1,12 +1,16 @@
 {% comment %}
   Project Grid Include
   Usage: {% include project-grid.html lang=page.lang %}
+  First 4 projects (by `order`) are featured in an alternating layout; the rest go in a grid.
 {% endcomment %}
 {% assign lang_projects = site.projects | where: "lang", include.lang | sort: "order" %}
 {% assign t = site.data.i18n[include.lang] %}
 
+<section>
+<h2 data-reveal class="font-headline text-xl font-semibold mb-6">{{ t.selected_work }}</h2>
+
 <!-- Filtros de Proyectos -->
-<div data-aos="fade-up" class="flex flex-wrap gap-2 mb-14">
+<div data-reveal class="flex flex-wrap gap-2 mb-16">
     <button class="project-filter-btn text-sm font-body px-4 py-2 rounded-full bg-secondary text-on-secondary transition-colors duration-200" data-filter="all">
         {{ t.filter_all }}
     </button>
@@ -21,52 +25,54 @@
     </button>
 </div>
 
-<section>
-<h2 class="font-headline text-xl font-semibold mb-8">{{ t.selected_work }}</h2>
-<div class="space-y-20">
-{% for project in lang_projects %}
-{% if forloop.index <= 6 %}
-<a href="{{ site.baseurl }}{{ project.url }}" class="block group/project project-card transition-opacity duration-500" data-category="{{ project.category }}">
-<article data-aos="fade-up" class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-center">
-<div class="md:col-span-6 {% if project.align == 'right' %}md:order-last{% endif %}">
-<img alt="{{ project.title }}" class="w-full aspect-[16/9] object-cover bg-surface-container rounded-lg border border-outline-variant/15 group-hover/project:border-outline-variant/40 transition-colors duration-300" loading="lazy" width="800" height="450" src="{{ site.baseurl }}{{ project.image }}"/>
+<!-- Destacados -->
+<div class="featured-list">
+{% for project in lang_projects limit: 4 %}
+<a href="{{ site.baseurl }}{{ project.url }}" class="project-card featured-card group/project block transition-opacity duration-500" data-category="{{ project.category }}">
+<article class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+<div data-reveal="{% cycle 'left', 'right' %}" class="featured-media-col {% cycle '', 'md:order-last' %}">
+<div data-parallax class="featured-media">
+<img alt="{{ project.title }}" class="w-full aspect-[16/9] rounded-lg border border-outline-variant/15 group-hover/project:border-outline-variant/40" loading="lazy" width="800" height="450" src="{{ site.baseurl }}{{ project.image }}"/>
 </div>
-<div class="md:col-span-6">
-<div class="font-label text-xs font-medium text-on-surface-variant mb-3">{{ project.short_title }}</div>
+</div>
+<div data-reveal class="featured-text-col">
+<div class="featured-index font-label text-xs font-medium text-on-surface-variant mb-3">0{{ forloop.index }} · {{ project.short_title }}</div>
 <h3 class="font-headline text-2xl md:text-3xl mb-4 group-hover/project:text-secondary transition-colors">{{ project.title }}</h3>
 <p class="font-body text-base text-on-surface-variant leading-relaxed mb-6">
-    {{ project.excerpt | default: project.content | strip_html | normalize_whitespace | truncate: 220 }}
+    {{ project.excerpt | default: project.content | strip_html | normalize_whitespace | truncatewords: 34 }}
 </p>
-<div class="grid grid-cols-2 gap-6 border-t border-outline-variant/15 pt-5">
+<div class="grid grid-cols-2 gap-6 border-t border-outline-variant/15 pt-5 mb-6">
 <div>
 <span class="block font-label text-xs text-on-surface-variant mb-1">{{ project.metric1_label }}</span>
-<span class="font-body text-sm font-medium">{{ project.metric1_val }}</span>
+<span class="metric-val font-body text-lg font-medium">{{ project.metric1_val }}</span>
 </div>
 <div>
 <span class="block font-label text-xs text-on-surface-variant mb-1">{{ project.metric2_label }}</span>
 <span class="font-body text-sm font-medium">{{ project.metric2_val }}</span>
 </div>
 </div>
+<span class="featured-cta font-body text-sm font-medium inline-flex items-center gap-2">{{ t.read_case }}<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
 </div>
 </article>
 </a>
-{% endif %}
 {% endfor %}
 </div>
-</section>
 
-<section class="mt-24 border-t border-outline-variant/15 pt-12">
-<h2 class="font-headline text-xl font-semibold mb-8">{{ t.more_systems }}</h2>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-{% for project in lang_projects %}
-{% if forloop.index > 6 %}
-<a href="{{ site.baseurl }}{{ project.url }}" class="project-card group/project bg-surface-container-low p-6 rounded-lg transition-all duration-500 hover:bg-surface-container" data-category="{{ project.category }}">
+<!-- Resto en grilla -->
+<h2 data-reveal class="font-headline text-xl font-semibold mt-24 mb-10 pt-12 border-t border-outline-variant/15">{{ t.more_projects }}</h2>
+<div class="project-grid">
+{% for project in lang_projects offset: 4 %}
+<a href="{{ site.baseurl }}{{ project.url }}" class="project-card group/project flex flex-col transition-opacity duration-500" data-category="{{ project.category }}" data-reveal>
+<img alt="{{ project.title }}" class="w-full aspect-[16/9] rounded-lg border border-outline-variant/15 group-hover/project:border-outline-variant/40 mb-5" loading="lazy" width="800" height="450" src="{{ site.baseurl }}{{ project.image }}"/>
 <div class="font-label text-xs font-medium text-on-surface-variant mb-2">{{ project.short_title }}</div>
-<h3 class="font-headline text-xl leading-tight mb-5 group-hover/project:text-secondary transition-colors">{{ project.title }}</h3>
-<div class="grid grid-cols-2 gap-6 border-t border-outline-variant/15 pt-4">
+<h3 class="font-headline text-xl mb-3 group-hover/project:text-secondary transition-colors">{{ project.title }}</h3>
+<p class="font-body text-sm text-on-surface-variant leading-relaxed mb-5">
+    {{ project.excerpt | default: project.content | strip_html | normalize_whitespace | truncatewords: 22 }}
+</p>
+<div class="project-metrics grid grid-cols-2 gap-6 border-t border-outline-variant/15 pt-4">
 <div>
 <span class="block font-label text-xs text-on-surface-variant mb-1">{{ project.metric1_label }}</span>
-<span class="font-body text-sm font-medium">{{ project.metric1_val }}</span>
+<span class="metric-val font-body text-sm font-medium">{{ project.metric1_val }}</span>
 </div>
 <div>
 <span class="block font-label text-xs text-on-surface-variant mb-1">{{ project.metric2_label }}</span>
@@ -74,7 +80,6 @@
 </div>
 </div>
 </a>
-{% endif %}
 {% endfor %}
 </div>
 </section>

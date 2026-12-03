@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-171.0 -517.6 1822.0 1024.9" width="1600" height="900" font-family="Inter, 'Noto Sans', system-ui, sans-serif">
+<defs>
+<pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#e8ebeb"/></pattern>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8f999b"/></marker>
+<marker id="arrow-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M10 0L0 5L10 10z" fill="#8f999b"/></marker>
+</defs>
+<rect x="-171.0" y="-517.6" width="1822.0" height="1024.9" fill="#ffffff"/>
+<rect x="-171.0" y="-517.6" width="1822.0" height="1024.9" fill="url(#dots)"/>
+<rect x="225.0" y="-247.25" width="660.0" height="426.75" rx="18" fill="none" stroke="#8f999b" stroke-width="2" stroke-dasharray="10 8"/><text x="243.0" y="-219.25" font-size="18" font-weight="600" letter-spacing="2" fill="#6f797b">DATA STACK</text>
+<path d="M115.0 0.0H185.0V87.5H251.0" stroke="#8f999b" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M115.0 175.0H185.0V87.5H251.0" stroke="#8f999b" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M370.0 -75.25V27.5" stroke="#8f999b" stroke-width="2.5" fill="none" stroke-dasharray="9 7" marker-end="url(#arrow)"/><text x="382.0" y="-17.875" text-anchor="start" font-size="18" fill="#6f797b" stroke="#ffffff" stroke-width="6" paint-order="stroke">daily</text>
+<path d="M485.0 87.5H621.0" stroke="#8f999b" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/><text x="553.0" y="77.5" text-anchor="middle" font-size="18" fill="#6f797b" stroke="#ffffff" stroke-width="6" paint-order="stroke">load</text>
+<path d="M855.0 87.5H991.0" stroke="#8f999b" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M1225.0 87.5H1361.0" stroke="#8f999b" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="-115.0" y="-56.0" width="230" height="112" rx="12" fill="#ffffff" stroke="#2d3435" stroke-width="2.5" stroke-dasharray="8 6"/><text x="0.0" y="-4.0" text-anchor="middle" font-size="28" font-weight="600" fill="#2d3435">Excel / CSV</text><text x="0.0" y="24.0" text-anchor="middle" font-size="20" fill="#6f797b">legacy files</text>
+<path d="M-115.0 127.0V223.0A115.0 14 0 0 0 115.0 223.0V127.0" fill="#ffffff" stroke="#2d3435" stroke-width="2.5"/><ellipse cx="0.0" cy="127.0" rx="115.0" ry="14" fill="#ffffff" stroke="#2d3435" stroke-width="2.5"/><text x="0.0" y="193.0" text-anchor="middle" font-size="28" font-weight="600" fill="#2d3435">Legacy SQL</text>
+<rect x="255.0" y="-187.25" width="230" height="112" rx="12" fill="#ffffff" stroke="#2d3435" stroke-width="2.5"/><text x="370.0" y="-135.25" text-anchor="middle" font-size="28" font-weight="600" fill="#2d3435">Airflow</text><text x="370.0" y="-107.25" text-anchor="middle" font-size="20" fill="#6f797b">scheduler</text>
+<rect x="255.0" y="31.5" width="230" height="112" rx="12" fill="#2d3435" stroke="#2d3435" stroke-width="2.5"/><text x="370.0" y="83.5" text-anchor="middle" font-size="28" font-weight="600" fill="#ffffff">Python ETL</text><text x="370.0" y="111.5" text-anchor="middle" font-size="20" fill="#d7dcdd">dedupe + cast</text>
+<path d="M625.0 39.5V135.5A115.0 14 0 0 0 855.0 135.5V39.5" fill="#ffffff" stroke="#2d3435" stroke-width="2.5"/><ellipse cx="740.0" cy="39.5" rx="115.0" ry="14" fill="#ffffff" stroke="#2d3435" stroke-width="2.5"/><text x="740.0" y="91.5" text-anchor="middle" font-size="28" font-weight="600" fill="#2d3435">PostgreSQL</text><text x="740.0" y="119.5" text-anchor="middle" font-size="20" fill="#6f797b">staging + marts</text>
+<rect x="995.0" y="31.5" width="230" height="112" rx="12" fill="#ffffff" stroke="#2d3435" stroke-width="2.5"/><text x="1110.0" y="83.5" text-anchor="middle" font-size="28" font-weight="600" fill="#2d3435">Tableau</text><text x="1110.0" y="111.5" text-anchor="middle" font-size="20" fill="#6f797b">Server</text>
+<circle cx="1480.0" cy="45.5" r="16" fill="#ffffff" stroke="#2d3435" stroke-width="2.5"/><path d="M1450.0 93.5Q1450.0 67.5 1480.0 67.5Q1510.0 67.5 1510.0 93.5" fill="#ffffff" stroke="#2d3435" stroke-width="2.5"/><text x="1480.0" y="125.5" text-anchor="middle" font-size="28" font-weight="600" fill="#2d3435">Ops team</text>
+</svg>

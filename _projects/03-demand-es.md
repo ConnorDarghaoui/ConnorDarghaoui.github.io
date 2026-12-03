@@ -2,7 +2,7 @@
 layout: project
 title: "Motor de Pronóstico de Demanda"
 short_title: "Modelado Predictivo"
-image: "/assets/img/demand.webp"
+image: "/assets/img/diagrams/demand.png"
 status: "EJECUTÁNDOSE"
 metric1_label: "Volumen Datos"
 metric1_val: "~50M Registros"
@@ -10,7 +10,7 @@ metric2_label: "Motor"
 metric2_val: "PyMC / BigQuery"
 align: left
 lang: es
-order: 11
+order: 5
 category: analytics
 ---
 Un motor de pronóstico de demanda bayesiano construido sobre PyMC y orquestado con MLflow, entrenado con ~50M de registros transaccionales agregados en BigQuery. En lugar de un único número adivinado, entrega distribuciones de probabilidad — para que los planificadores dimensionen el stock de seguridad contra la incertidumbre real. El error de pronóstico (MAPE) bajó de 28% a 11%.

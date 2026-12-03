@@ -5,22 +5,25 @@ lang: en
 ---
 {% assign t = site.data.i18n[page.lang] %}
 <!-- Hero Section -->
-<header data-aos="fade-up" class="mb-24 max-w-3xl">
-<p class="font-label text-sm font-medium text-on-surface-variant mb-5">{{ t.hero_kicker }}</p>
-<h1 class="font-headline text-4xl md:text-6xl leading-[1.05] mb-6">{{ t.hero_headline }}</h1>
-<p class="font-body text-lg md:text-xl text-on-surface-variant leading-relaxed mb-8">{{ t.hero_intro }}</p>
-<div class="flex flex-wrap gap-2 mb-10">
-{% assign specialties = t.hero_specialties | split: " / " %}
-{% for s in specialties %}
-<span class="font-body text-sm px-3 py-1.5 bg-surface-container-low text-on-surface-variant rounded">{{ s }}</span>
-{% endfor %}
+<header class="hero mb-24">
+<div class="hero-text">
+<h1 data-reveal class="font-headline text-4xl md:text-6xl leading-[1.05] mb-6">{{ t.hero_headline }}</h1>
+<p data-reveal class="font-body text-lg md:text-xl text-on-surface-variant leading-relaxed mb-6">{{ t.hero_intro }}</p>
+<p data-reveal class="font-body text-sm text-on-surface-variant">{{ t.hero_signature }}</p>
 </div>
-<p class="font-mono text-xs text-on-surface-variant border-t border-outline-variant/20 pt-5">{{ t.hero_signature }}</p>
+<div data-reveal class="hero-stack" aria-hidden="true">
+<div class="hero-stack-scene">
+<div class="hero-layer hero-layer-gold"><span>gold</span></div>
+<div class="hero-layer hero-layer-silver"><span>silver</span></div>
+<div class="hero-layer hero-layer-bronze"><span>bronze</span></div>
+<i class="hero-packet"></i><i class="hero-packet"></i><i class="hero-packet"></i><i class="hero-packet"></i>
+</div>
+</div>
 </header>
 <!-- Project Grid -->
 {% include project-grid.html lang=page.lang %}
 <!-- CTA Section -->
-<section data-aos="fade-up" class="mt-28 py-16 border-t border-outline-variant/10">
+<section data-reveal class="mt-28 py-16 border-t border-outline-variant/10">
 <div class="max-w-3xl">
 <span class="font-label text-sm font-medium text-on-surface-variant mb-4 block">{{ t.open_collab }}</span>
 <h3 class="font-headline text-3xl md:text-5xl mb-6 leading-tight">

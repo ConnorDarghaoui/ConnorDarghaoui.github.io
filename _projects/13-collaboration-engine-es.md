@@ -2,7 +2,7 @@
 layout: project
 title: "Motor de Colaboración en Tiempo Real"
 short_title: "Fullstack Sync"
-image: "/assets/img/collaboration.webp"
+image: "/assets/img/diagrams/collaboration.png"
 status: "PLATAFORMA"
 metric1_label: "Latencia Sync"
 metric1_val: "< 30ms"
@@ -10,7 +10,7 @@ metric2_label: "Stack"
 metric2_val: "WebSockets / CRDTs / Elixir"
 align: left
 lang: es
-order: 2
+order: 8
 category: fullstack
 ---
 Un motor de edición multiusuario en tiempo real sobre CRDTs de Yjs y WebSockets en Elixir/Phoenix. Los conflictos se resuelven matemáticamente en vez de sobrescribirse, las ediciones sincronizan en menos de 30 ms, y el gateway stateless reenvía deltas binarios compactos. Los reportes de conflictos de datos bajaron 99.8% y el costo de infraestructura de WebSockets 65%.
